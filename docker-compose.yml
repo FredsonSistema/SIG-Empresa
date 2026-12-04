@@ -1,0 +1,140 @@
+# SIGp no servidor da empresa: o mesmo fluxo do pacote da entrega (gestão de contas de provedores: Gmail, OCR,
+# associação, IA local, assistente), sem nada pessoal e sem a parte acadêmica. Gerado por empresa/montar-empresa.ps1.
+# Instale com: pwsh -File instalar.ps1 -Dominio sigp.empresa.com.br -DominioN8n n8n.empresa.com.br
+# Rede: só o nginx (HTTPS) atende a rede da empresa. API e n8n ficam também no 127.0.0.1 do próprio servidor, para os
+# scripts de instalação e manutenção; IA, OCR e banco só na rede interna do Docker. Nenhuma chave de LLM externa.
+name: sigp_empresa
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: sigp_empresa_web
+    restart: unless-stopped
+    ports:
+      - "${SIGP_IP_REDE:-0.0.0.0}:${SIGP_PORTA_HTTP:-80}:80"
+      - "${SIGP_IP_REDE:-0.0.0.0}:${SIGP_PORTA_HTTPS:-443}:443"
+    volumes:
+      - ./agencias.html:/usr/share/nginx/html/agencias.html:ro
+      - ./frontend:/usr/share/nginx/html/frontend:ro
+      - ./web/nginx.empresa.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./certs:/etc/nginx/certs:ro
+    environment:
+      SIGP_DOMINIO: ${SIGP_DOMINIO:?Rode instalar.ps1 -Dominio ...}
+      SIGP_DOMINIO_N8N: ${SIGP_DOMINIO_N8N:?Rode instalar.ps1 -DominioN8n ...}
+      SIGP_URL_PUBLICA: ${SIGP_URL_PUBLICA:?Rode instalar.ps1}
+      SIGP_URL_N8N: ${SIGP_URL_N8N:?Rode instalar.ps1}
+      SIGP_SUFIXO_PORTA: ${SIGP_SUFIXO_PORTA:-}
+    depends_on:
+      - api
+      - n8n
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: sigp_empresa_api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SIGP_PORTA_API_LOCAL:-5001}:5001"
+    environment:
+      - SIGP_HOST=0.0.0.0
+      - SIGP_PORT=5001
+      - SIGP_API_KEY=${SIGP_API_KEY:?Rode instalar.ps1 para gerar o .env}
+      - SIGP_MODULOS=empresa
+      - SIGP_CORS_ORIGINS=${SIGP_URL_PUBLICA}
+      - SIGP_EXIGIR_FATURA=1
+      # Eventos da API para o WF-05 (análise do SIG, decisão do gerente e resumo executivo do SIE), por dentro do Docker.
+      - SIGP_N8N_EVENTOS_URL=http://n8n:5678/webhook/sigp-eventos
+      - SIGP_COFRE_CHAVE=${SIGP_COFRE_CHAVE:?Rode instalar.ps1 para gerar o .env}
+      - SIGP_PUBLIC_API_URL=${SIGP_URL_PUBLICA}
+      - SIGP_PUBLIC_N8N_URL=${SIGP_URL_N8N}
+      - SIGP_PDF_SENHA_CNPJS=${SIGP_PDF_SENHA_CNPJS:-}
+      - SIGP_OLLAMA_URL=http://ollama:11434
+      - SIGP_OLLAMA_MODEL=${SIGP_OLLAMA_MODEL:-qwen2.5:3b}
+      # Bases de conhecimento (documentação de outros sistemas): modelo local de embedding.
+      - SIGP_EMBED_MODEL=${SIGP_EMBED_MODEL:-embeddinggemma}
+      # Modelo só das respostas de documentação (vazio = o mesmo do assistente). Ex.: qwen2.5:7b num servidor com mais memória.
+      - SIGP_DOC_MODEL=${SIGP_DOC_MODEL:-}
+    volumes:
+      - ./dados:/app/backend/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+  ocr:
+    build:
+      context: ./ocr
+    container_name: sigp_empresa_ocr
+    restart: unless-stopped
+    environment:
+      SIGP_PDF_SENHA_CNPJS: ${SIGP_PDF_SENHA_CNPJS:-}
+    expose:
+      - "5002"
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,noexec,nosuid,nodev
+    mem_limit: 768m
+    pids_limit: 64
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+  ollama:
+    image: ollama/ollama:0.40.14
+    container_name: sigp_empresa_ollama
+    restart: unless-stopped
+    expose:
+      - "11434"
+    environment:
+      - OLLAMA_KEEP_ALIVE=30m
+      - OLLAMA_NUM_PARALLEL=1
+      - OLLAMA_MAX_LOADED_MODELS=2     # a IA (qwen) + o modelo de embedding das bases de conhecimento
+    volumes:
+      - ollama_data:/root/.ollama
+    mem_limit: 6g
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+  n8n:
+    image: n8nio/n8n:2.43.4
+    container_name: sigp_empresa_n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SIGP_PORTA_N8N_LOCAL:-5778}:5678"
+    environment:
+      - N8N_HOST=${SIGP_DOMINIO_N8N}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=https
+      - N8N_PROXY_HOPS=1
+      - NODE_ENV=production
+      - GENERIC_TIMEZONE=America/Sao_Paulo
+      # O endereço público do n8n vale para o login do Google (OAuth) e para os webhooks.
+      - N8N_EDITOR_BASE_URL=${SIGP_URL_N8N}/
+      - WEBHOOK_URL=${SIGP_URL_N8N}/
+      # Cookie seguro só funciona por HTTPS; os scripts entram pelo 127.0.0.1 do servidor (HTTP) e não usam cookie.
+      - N8N_SECURE_COOKIE=false
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_VERSION_NOTIFICATIONS_ENABLED=false
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      - SIGP_API_URL=http://api:5001
+      - SIGP_API_KEY=${SIGP_API_KEY:?Rode instalar.ps1 para gerar o .env}
+      - SIGP_OLLAMA_URL=http://ollama:11434
+      - SIGP_OLLAMA_MODEL=${SIGP_OLLAMA_MODEL:-qwen2.5:3b}
+      - SIGP_RELATORIO_EMAIL=${SIGP_RELATORIO_EMAIL:-}
+      - SIGP_TELEGRAM_CHAT_ID=${SIGP_TELEGRAM_CHAT_ID:-}
+      - SIGP_WHATSAPP_URL=${SIGP_WHATSAPP_URL:-}
+      - SIGP_WHATSAPP_NUMERO=${SIGP_WHATSAPP_NUMERO:-}
+      - SIGP_WHATSAPP_APIKEY=${SIGP_WHATSAPP_APIKEY:-}
+    volumes:
+      - n8n_data:/home/node/.n8n
+volumes:
+  n8n_data:
+  ollama_data:

@@ -1,0 +1,13 @@
+# Gerados na instalação ou trazidos da máquina antiga: nunca vão para o Git
+.env
+dados/
+dados-antes-*/
+dados-importando-*/
+certs/
+SIGp-dados-*.tar.gz
+SIGp-dados-*.sha256
+
+# Ambiente local
+__pycache__/
+.venv*/
+*.bak

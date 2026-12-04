@@ -1,0 +1,27 @@
+{
+  "tema": "relatorios",
+  "descricao": "Relatórios para baixar em PDF e em Excel (CSV): lista de locais ou de contas, com os mesmos filtros das perguntas.",
+  "ferramentas": {
+    "gerar_relatorio": "Gera o relatório em PDF e CSV. Parâmetros: base (locais ou contas), situacao (só para contas), tipo, cidade, provedor, marcador (um ou vários separados por vírgula).",
+    "imprimir_boletos": "Junta os boletos (PDF) num arquivo só para imprimir. Parâmetros: situacao (vencida = boleto das contas vencidas; vence_em_breve = vencem nos próximos dias; vazio = a vencer e vencidas), dias, provedor (um ou vários separados por vírgula), marcador, tipo, local, cidade."
+  },
+  "termos": {
+    "relatório": "relatorio", "relatorio": "relatorio", "relatórios": "relatorio", "relatorios": "relatorio", "planilha": "relatorio",
+    "planilhas": "relatorio", "excel": "relatorio", "csv": "relatorio", "pdf": "relatorio", "exportar": "relatorio", "exporte": "relatorio",
+    "imprimir": "imprimir", "imprima": "imprimir", "impressão": "imprimir", "impressao": "imprimir", "imprime": "imprimir",
+    "segunda via": "imprimir", "2a via": "imprimir", "boleto": "boleto", "boletos": "boleto"
+  },
+  "exemplos": [
+    {"pergunta": "crie um relatório com a lista de agências", "ferramenta": "gerar_relatorio", "parametros": {"base": "locais", "tipo": "agencia"}},
+    {"pergunta": "gere um relatório das contas vencidas", "ferramenta": "gerar_relatorio", "parametros": {"base": "contas", "situacao": "vencida"}},
+    {"pergunta": "planilha das rodoviárias com endereço e contato", "ferramenta": "gerar_relatorio", "parametros": {"base": "locais", "tipo": "rodoviaria"}},
+    {"pergunta": "exporte as contas que vencem esta semana", "ferramenta": "gerar_relatorio", "parametros": {"base": "contas", "situacao": "vence_em_breve"}},
+    {"pergunta": "relatório de todos os locais em pdf", "ferramenta": "gerar_relatorio", "parametros": {"base": "locais"}},
+    {"pergunta": "quero relatórios de todas as agências", "ferramenta": "gerar_relatorio", "parametros": {"base": "locais", "tipo": "agencia"}},
+    {"pergunta": "relatórios de agências da regional rota ou cidade sol ou expresso", "ferramenta": "gerar_relatorio", "parametros": {"base": "locais", "tipo": "agencia", "marcador": "RT, CS, EB"}},
+    {"pergunta": "quero imprimir todas as faturas que vêm nos próximos dias", "ferramenta": "imprimir_boletos", "parametros": {"situacao": "vence_em_breve"}},
+    {"pergunta": "quero impressão somente das contas vencidas", "ferramenta": "imprimir_boletos", "parametros": {"situacao": "vencida"}},
+    {"pergunta": "imprimir todos os boletos da brisanet ou da its", "ferramenta": "imprimir_boletos", "parametros": {"provedor": "BRISANET, ITS TELECOM"}},
+    {"pergunta": "quero o boleto do provedor da agência de sapeaçu", "ferramenta": "imprimir_boletos", "parametros": {"local": "Agência SAPEAÇU"}}
+  ]
+}
