@@ -8,14 +8,7 @@
   const LOCAL_KEYS = { ti_agencias_v1: 'agencia', ti_rodoviarias_v1: 'rodoviaria', ti_garagens_v1: 'garagem' };
   const APP_STATE_KEYS = [
     'sigp_activity_log_v1',
-    'sigp_notes_v1',
-    'sigp_os_v1',
-    'sigp_os_contador_v1',
-    'sigp_os_empresa_v1',
-    'sigp_eventos_v1',
-    'sigp_eventos_pessoal_v1',
-    'ti_sistemas_v1',
-    'ti_rederef_v1',
+
     'sigp_backup_history_v1',
   ];
   const semPermissao = new Set();

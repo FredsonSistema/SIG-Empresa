@@ -43,7 +43,6 @@ services:
       - SIGP_HOST=0.0.0.0
       - SIGP_PORT=5001
       - SIGP_API_KEY=${SIGP_API_KEY:?Rode instalar.ps1 para gerar o .env}
-      - SIGP_MODULOS=empresa
       - SIGP_CORS_ORIGINS=${SIGP_URL_PUBLICA}
       - SIGP_EXIGIR_FATURA=1
       # Eventos da API para o WF-05 (análise do SIG, decisão do gerente e resumo executivo do SIE), por dentro do Docker.

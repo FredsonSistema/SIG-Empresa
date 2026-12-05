@@ -92,16 +92,6 @@ test('atualizar não apaga nem mexe no valor/vencimento da fatura do provedor', 
   assert.ok(de_novo.linhas.filter((l) => l.acao !== 'erro').every((l) => l.acao === 'igual'), JSON.stringify(de_novo.linhas.map((l) => [l.acao, l.mudancas])));
 });
 
-test('sistemas: senha na observação não é importada; repetido fica igual', () => {
-  const csv = '\uFEFFNome;Tipo;URL/IP;Usuário;Observação\r\nUnifi;Servidor;https://10.0.0.1:8443/;admin;Troca@2021\r\nZabbix;Monitoramento;http://10.0.0.2/zabbix;ti;Monitoramento da matriz\r\nZabbix;Monitoramento;http://10.0.0.2/zabbix;ti;';
-  const p = C.previaSistemas(csv, []);
-  assert.deepEqual(p.linhas.map((l) => l.acao), ['criar', 'criar', 'igual']);
-  assert.equal(p.linhas[0].registro.observacao, '');
-  assert.ok(p.linhas[0].avisos.some((a) => /parece uma senha/.test(a)));
-  assert.equal(p.linhas[1].registro.observacao, 'Monitoramento da matriz');
-  const lista = [];
-  assert.equal(C.aplicarSistemas(p, lista, new Set([2, 3, 4])).criados, 2);
-});
 
 test('cabeçalho errado é recusado', () => {
   assert.match(C.previaLocais('Cidade;CEP\nX;Y', []).erro, /Nome/);

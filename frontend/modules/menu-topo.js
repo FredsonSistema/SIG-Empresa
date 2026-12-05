@@ -5,9 +5,8 @@
 (() => {
   const GRUPOS = [
     ['Cadastros', ['agencias', 'rv', 'gr']],
-    ['Financeiro', ['notas', 'notas-recebidas', 'faturas']],
+    ['Financeiro', ['notas-recebidas', 'faturas']],
     ['Conciliação', ['sig', 'sie']],
-    ['Operação', ['os', 'agenda-servicos', 'agenda-pessoal', 'sys']],
     ['Análise', ['geral', 'assistente', 'ia']],
   ];
 

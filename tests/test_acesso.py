@@ -39,7 +39,7 @@ class AcessoTests(unittest.TestCase):
 
     def test_administrador_e_a_chave_do_env_e_tem_tudo(self):
         eu = self.client.get("/api/acesso/eu", headers=ADMIN).json
-        self.assertEqual((eu["perfil"], eu["abas"]), ("administrador", None))
+        self.assertEqual(eu["perfil"], "administrador")
         self.assertEqual(len(eu["permissoes"]), len(acesso.TODAS))
         grupos = {g["nome"] for g in self.client.get("/api/acesso/grupos", headers=ADMIN).json["items"]}
         self.assertEqual(grupos, {"Gerente", "Operador", "Leitura", "Integração (n8n)"})
@@ -86,15 +86,17 @@ class AcessoTests(unittest.TestCase):
         acesso.garantir_tabelas()
         self.assertNotIn("assistente.usar", {g["id"]: g["permissoes"] for g in acesso.listar_grupos()}["grp-leitura"])
 
-    def test_sem_recados_e_historico_a_tela_ainda_carrega(self):
+    def test_sem_historico_a_tela_ainda_carrega(self):
         _u, chave = self.usuario("Relatório", "grp-leitura", **{"tela.basico": False, "sig.ver": False})
-        r = self.client.get("/api/app-state?keys=sigp_activity_log_v1,sigp_notes_v1,sigp_os_v1,sigp_backup_history_v1", headers=chave)
+        r = self.client.get("/api/app-state?keys=sigp_activity_log_v1,sigp_backup_history_v1", headers=chave)
         self.assertEqual(r.status_code, 200, r.json)
         self.assertEqual(r.json["items"], {})
-        self.assertEqual(set(r.json["semPermissao"]), {"sigp_activity_log_v1", "sigp_notes_v1", "sigp_os_v1", "sigp_backup_history_v1"})
-        self.assertEqual(self.client.put("/api/app-state/sigp_notes_v1", headers=chave, json={"value": []}).status_code, 403)
+        self.assertEqual(set(r.json["semPermissao"]), {"sigp_activity_log_v1", "sigp_backup_history_v1"})
+        self.assertEqual(self.client.put("/api/app-state/sigp_activity_log_v1", headers=chave, json={"value": []}).status_code, 403)
+        # Dados da tela que não existem mais nesta instalação (eram do SIGp particular): chave inválida.
+        self.assertEqual(self.client.get("/api/app-state?keys=sigp_notes_v1", headers=ADMIN).status_code, 400)
         _u, op = self.usuario("Operadora", "grp-operador")
-        r = self.client.get("/api/app-state?keys=sigp_notes_v1,sigp_os_v1", headers=op)
+        r = self.client.get("/api/app-state?keys=sigp_activity_log_v1,sigp_backup_history_v1", headers=op)
         self.assertEqual((r.status_code, r.json["semPermissao"]), (200, []))
         self.assertEqual(self.client.get("/api/app-state").status_code, 401)  # sem login continua recusado
 
@@ -102,7 +104,7 @@ class AcessoTests(unittest.TestCase):
         _u, chave = self.usuario("Auditoria", "grp-leitura")
         self.assertEqual(self.client.get("/api/locais", headers=chave).status_code, 200)
         self.assertEqual(self.client.post("/api/locais/agencia/item", headers=chave, json={"nome": "Y", "cidade": "Z"}).status_code, 403)
-        self.assertEqual(self.client.put("/api/app-state/sigp_os_v1", headers=chave, json={"value": []}).status_code, 403)
+        self.assertEqual(self.client.post("/api/notas/lancadas", headers=chave, json={}).status_code, 403)
 
     def test_ajustes_individuais_permitem_e_negam(self):
         _u, leitura_mais = self.usuario("Maciel Lopes", "grp-leitura", **{"locais.editar": True})
@@ -111,12 +113,12 @@ class AcessoTests(unittest.TestCase):
         self.assertEqual(self.client.post("/api/notas/lancadas", headers=operador_menos, json={}).status_code, 403)
 
     def test_grupo_novo_e_mudanca_de_permissoes_valem_na_hora(self):
-        g = self.client.post("/api/acesso/grupos", headers=ADMIN, json={"nome": "Agenda", "permissoes": ["agenda_servicos.usar"]}).json["item"]
+        g = self.client.post("/api/acesso/grupos", headers=ADMIN, json={"nome": "Tela", "permissoes": ["tela.basico"]}).json["item"]
         _u, chave = self.usuario("Recepção", g["id"])
-        self.assertEqual(self.client.put("/api/app-state/sigp_eventos_v1", headers=chave, json={"value": []}).status_code, 200)
-        self.assertEqual(self.client.put("/api/app-state/sigp_os_v1", headers=chave, json={"value": []}).status_code, 403)
-        self.client.put(f"/api/acesso/grupos/{g['id']}", headers=ADMIN, json={"nome": "Agenda", "permissoes": []})
-        self.assertEqual(self.client.put("/api/app-state/sigp_eventos_v1", headers=chave, json={"value": []}).status_code, 403)
+        self.assertEqual(self.client.put("/api/app-state/sigp_activity_log_v1", headers=chave, json={"value": []}).status_code, 200)
+        self.assertEqual(self.client.post("/api/notas/lancadas", headers=chave, json={}).status_code, 403)
+        self.client.put(f"/api/acesso/grupos/{g['id']}", headers=ADMIN, json={"nome": "Tela", "permissoes": []})
+        self.assertEqual(self.client.put("/api/app-state/sigp_activity_log_v1", headers=chave, json={"value": []}).status_code, 403)
         self.assertEqual(self.client.post("/api/acesso/grupos", headers=ADMIN, json={"nome": "X", "permissoes": ["nao.existe"]}).status_code, 400)
         self.assertEqual(self.client.delete("/api/acesso/grupos/grp-operador", headers=ADMIN).status_code, 400)
 
@@ -166,7 +168,7 @@ class AcessoTests(unittest.TestCase):
             for metodo in regra.methods - {"HEAD", "OPTIONS"}:
                 if (metodo, regra.rule) in acesso.ROTAS_SO_ADMIN:
                     continue  # só o administrador, de propósito (treinar as bases de conhecimento)
-                if acesso.funcionalidade_da_rota(metodo, regra.rule, "sigp_os_v1") == "admin":
+                if acesso.funcionalidade_da_rota(metodo, regra.rule, "sigp_activity_log_v1") == "admin":
                     soltas.append(f"{metodo} {regra.rule}")
         self.assertEqual(soltas, [], "rotas sem funcionalidade no catálogo (só o administrador usaria)")
 

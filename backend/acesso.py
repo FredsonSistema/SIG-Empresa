@@ -52,8 +52,7 @@ CATALOGO: List[Dict[str, Any]] = [
                    ("GET", "/api/notas-recebidas/<item_id>/entrada-manual")]},
     ]},
     {"area": "Notas fiscais e pagamentos", "funcionalidades": [
-        {"id": "notas.ver", "nome": "Ver notas lançadas, pagas, conciliações e correções", "abas": ["notas"],
-         "rotas": [("GET", "/api/notas/lancadas"), ("GET", "/api/notas/pagas"), ("GET", "/api/notas/conciliacoes"),
+        {"id": "notas.ver", "nome": "Ver notas lançadas, pagas, conciliações e correções", "rotas": [("GET", "/api/notas/lancadas"), ("GET", "/api/notas/pagas"), ("GET", "/api/notas/conciliacoes"),
                    ("GET", "/api/notas/lancadas/<nota_id>/correcoes"), ("GET", "/api/notas/pagas/<nota_id>/correcoes"),
                    ("GET", "/api/notas/lancadas/<nota_id>/xml"), ("GET", "/api/notas/lancadas/<nota_id>/fatura"),
                    ("GET", "/api/notas/lancadas/<nota_id>/fatura/arquivo")]},
@@ -82,13 +81,9 @@ CATALOGO: List[Dict[str, Any]] = [
         {"id": "analises.gravar", "nome": "Gravar análises da IA e eventos do SIE (uso do n8n)",
          "rotas": [("POST", "/api/analises"), ("POST", "/api/sie/webhook")]},
     ]},
-    {"area": "Operação do dia a dia", "funcionalidades": [
-        {"id": "os.usar", "nome": "Ordens de serviço", "abas": ["os"], "estado": ["sigp_os_v1", "sigp_os_contador_v1", "sigp_os_empresa_v1"]},
-        {"id": "agenda_servicos.usar", "nome": "Agenda de serviços", "abas": ["agenda-servicos"], "estado": ["sigp_eventos_v1"]},
-        {"id": "agenda_pessoal.usar", "nome": "Agenda pessoal", "abas": ["agenda-pessoal"], "estado": ["sigp_eventos_pessoal_v1"]},
-        {"id": "sistemas.usar", "nome": "Sistemas de TI e referência de rede", "abas": ["sys"], "estado": ["ti_sistemas_v1", "ti_rederef_v1"]},
-        {"id": "tela.basico", "nome": "Recados, histórico de atividades e lembrete de backup da tela",
-         "estado": ["sigp_notes_v1", "sigp_activity_log_v1", "sigp_backup_history_v1"]},
+    {"area": "Tela", "funcionalidades": [
+        {"id": "tela.basico", "nome": "Histórico de atividades e lembrete de backup da tela",
+         "estado": ["sigp_activity_log_v1", "sigp_backup_history_v1"]},
     ]},
     {"area": "IA e banco de dados", "funcionalidades": [
         {"id": "ia.ver", "nome": "Ver o Painel da IA (métricas)", "abas": ["ia"], "rotas": [("GET", "/api/llm/metricas")]},
@@ -175,39 +170,20 @@ ESTADO_ESCRITA = {("PUT", "/api/app-state/<state_key>"), ("DELETE", "/api/app-st
 
 FUNCIONALIDADES = {f["id"]: {**f, "area": a["area"]} for a in CATALOGO for f in a["funcionalidades"]}
 TODAS = list(FUNCIONALIDADES)
-# Módulos da instalação (SIGP_MODULOS no .env): "completo" (padrão, o sistema inteiro) ou "gestao" (pacote da entrega
-# acadêmica: só o fluxo de gestão de contas de provedores: busca de notas, associação, IA, assistente e banco). Uma funcionalidade
-# desligada some das abas, das permissões e do catálogo, e as rotas dela respondem 404 para todos, inclusive o administrador.
-MODULOS_DESLIGADOS = {
-    "completo": set(),
-    # O assistente fica ligado: as respostas avaliadas (👍/👎) e os termos ensinados são o material de treino da IA.
-    "gestao": {"sig.decidir", "sie.ver", "os.usar", "agenda_servicos.usar", "agenda_pessoal.usar", "sistemas.usar"},
-}
-# "empresa" (pacote do servidor da empresa, empresa/montar-empresa.ps1): o fluxo da entrega mais SIG, SIE e Dashboard,
-# sem nada pessoal (ordens de serviço, agendas, sistemas de TI).
-MODULOS_DESLIGADOS["empresa"] = {"os.usar", "agenda_servicos.usar", "agenda_pessoal.usar", "sistemas.usar"}
 # Abas escondidas sem desligar as rotas: os alertas de vencimento (GET /api/alertas, de sig.ver) e a gravação das análises
-# (POST /api/analises) fazem parte do fluxo: o WF-06 e o selo "situação da conta" dos locais usam. Só os painéis somem.
-# Na empresa some o quadro de notas pessoal (aba "Notas": Fila, Fazendo, Feito); as notas fiscais continuam.
-ABAS_ESCONDIDAS = {"completo": set(), "gestao": {"sig", "geral"}, "empresa": {"notas"}}
-
-
-def modulo() -> str:
-    nome = os.environ.get("SIGP_MODULOS", "completo").strip().lower() or "completo"
-    return nome if nome in MODULOS_DESLIGADOS else "completo"
-
-
-def desligada(funcionalidade: Optional[str]) -> bool:
-    return bool(funcionalidade) and funcionalidade in MODULOS_DESLIGADOS[modulo()]
+# (POST /api/analises) fazem parte do fluxo: o WF-06 e o selo "situação da conta" dos locais usam. Nada escondido hoje.
+ABAS_ESCONDIDAS: set = set()
 
 
 def ativas(permissoes: List[str]) -> List[str]:
-    return [p for p in permissoes if not desligada(p)]
+    return list(permissoes)
 
 
-def abas_da_instalacao() -> Optional[List[str]]:
-    """Abas do administrador: todas (None) no sistema completo; só as dos módulos ligados nos outros."""
-    return None if modulo() == "completo" else abas_permitidas(TODAS)
+def abas_da_instalacao() -> List[str]:
+    """Abas do administrador: todas as do catálogo."""
+    return abas_permitidas(TODAS)
+
+
 _ROTA_PARA = {(m, r): f["id"] for f in FUNCIONALIDADES.values() for m, r in f.get("rotas", [])}
 _ESTADO_PARA = {k: f["id"] for f in FUNCIONALIDADES.values() for k in f.get("estado", [])}
 
@@ -218,8 +194,7 @@ GRUPOS_PADRAO = [
      "permissoes": [i for i in TODAS if i not in ("notas_recebidas.importar", "analises.gravar")]},
     {"id": "grp-operador", "nome": "Operador", "descricao": "Trabalha a caixa de notas, cadastros, notas, faturas e a operação do dia a dia.",
      "permissoes": _VER + ["locais.editar", "notas_recebidas.associar", "notas_recebidas.triagem", "notas.lancar", "notas.pagar",
-                           "notas.conciliar", "notas.fatura", "faturas.editar", "os.usar", "agenda_servicos.usar", "agenda_pessoal.usar",
-                           "sistemas.usar", "tela.basico", "assistente.usar"]},
+                           "notas.conciliar", "notas.fatura", "faturas.editar", "tela.basico", "assistente.usar"]},
     {"id": "grp-leitura", "nome": "Leitura", "descricao": "Só consulta: auditoria e demonstração. Não grava nada.",
      "permissoes": _VER + ["tela.basico", "assistente.usar"]},
     {"id": "grp-integracao", "nome": "Integração (n8n)", "descricao": "Para outro sistema ou automação gravar documentos e análises.",
@@ -526,18 +501,16 @@ def permitida(quem: Dict[str, Any], funcionalidade: Optional[str]) -> bool:
 
 def chaves_de_estado_permitidas(quem: Optional[Dict[str, Any]], chaves: List[str]) -> Tuple[List[str], List[str]]:
     """(pode ler, sem permissão) das chaves de dados da tela. Sem identificação (desenvolvimento): todas."""
-    ligadas = [k for k in chaves if not desligada(_ESTADO_PARA.get(k))]  # módulo fora da instalação: ninguém lê nem grava
     if not quem or quem.get("perfil") == ADMIN:
-        return ligadas, [k for k in chaves if k not in ligadas]
-    sim = [k for k in ligadas if _ESTADO_PARA.get(k, "admin") in (quem.get("permissoes") or [])]
+        return list(chaves), []
+    sim = [k for k in chaves if _ESTADO_PARA.get(k, "admin") in (quem.get("permissoes") or [])]
     return sim, [k for k in chaves if k not in sim]
 
 
 def abas_permitidas(permissoes: List[str]) -> List[str]:
     abas = {"config"}
     for p in permissoes:
-        if not desligada(p):
-            abas.update(a for a in FUNCIONALIDADES.get(p, {}).get("abas", []) if a not in ABAS_ESCONDIDAS[modulo()])
+        abas.update(a for a in FUNCIONALIDADES.get(p, {}).get("abas", []) if a not in ABAS_ESCONDIDAS)
     return sorted(abas)
 
 
@@ -567,8 +540,8 @@ def catalogo_publico() -> List[Dict[str, Any]]:
     def item(f: Dict[str, Any]) -> Dict[str, Any]:
         return {"id": f["id"], "nome": f["nome"], "abas": f.get("abas", []),
                 "rotas": [f"{m} {r}" for m, r in f.get("rotas", [])] + [f"dados da tela: {k}" for k in f.get("estado", [])]}
-    areas = [{"area": a["area"], "funcionalidades": [item(f) for f in a["funcionalidades"] if not desligada(f["id"]) and f["id"] != "bases.ver"]}
-             for a in CATALOGO if any(not desligada(f["id"]) for f in a["funcionalidades"])]
+    areas = [{"area": a["area"], "funcionalidades": [item(f) for f in a["funcionalidades"] if f["id"] != "bases.ver"]}
+             for a in CATALOGO]
     # Documentação de outros sistemas: "todos" (inclui os que forem criados depois) e um item por sistema (base).
     docs = [item(FUNCIONALIDADES["bases.ver"])] + [
         {"id": f"{PREFIXO_BASE}{i}", "nome": f"Só a documentação: {nome}", "abas": [], "rotas": ["consulta pelo assistente"]}

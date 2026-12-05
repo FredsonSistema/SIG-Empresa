@@ -1,4 +1,4 @@
-// H-01 — Importação CSV de localidades (agências, rodoviárias, garagens) e de sistemas de TI.
+// H-01 — Importação CSV de localidades (agências, rodoviárias, garagens).
 // Formato: o mesmo do "Exportar CSV" (separador ";", listas com " | ", partes com " - "), aceitando a coluna Marcadores.
 // Fluxo: escolher arquivo → prévia (criar / atualizar / igual, com avisos) → importar só as linhas marcadas.
 // Atualização nunca apaga: preenche campos vazios e acrescenta responsáveis, provedores e redes que não existem.
@@ -37,7 +37,6 @@ const SIGP_IMPORTAR_CSV = (() => {
     'ultima visita': 'ultimaVisita', responsaveis: 'responsaveis', provedores: 'provedores', redes: 'redes',
     marcadores: 'marcadores', observacoes: 'obs', observacao: 'obs',
   };
-  const COLUNAS_SISTEMA = { nome: 'nome', tipo: 'tipo', 'url/ip': 'urlIp', url: 'urlIp', ip: 'urlIp', usuario: 'usuario', observacao: 'observacao', observacoes: 'observacao' };
 
   function comCabecalho(texto, mapa) {
     const linhas = lerCsv(texto);
@@ -225,55 +224,19 @@ const SIGP_IMPORTAR_CSV = (() => {
     return cont;
   }
 
-  // Sistemas de TI. Observação com cara de senha não é importada.
-  const pareceSenha = (t) => {
-    const s = String(t || '').trim();
-    return s.length >= 6 && !/\s/.test(s) && /[A-Za-z]/.test(s) && /\d/.test(s) && /[^A-Za-z0-9]/.test(s) && !/^https?:/i.test(s);
-  };
-  const chaveSistema = (x) => `${semAcento(x.nome)}|${semAcento(x.urlIp)}|${semAcento(x.usuario)}`;
-  function previaSistemas(texto, existentes) {
-    const { registros, erro, colunasIgnoradas } = comCabecalho(texto, COLUNAS_SISTEMA);
-    if (erro) return { erro, linhas: [] };
-    const ja = new Set(existentes.map(chaveSistema));
-    const vistos = new Set();
-    const linhas = registros.map((r) => {
-      const avisos = [];
-      const registro = { nome: limpar(r.nome), tipo: limpar(r.tipo), urlIp: limpar(r.urlIp), usuario: limpar(r.usuario), observacao: String(r.observacao || '').trim() };
-      if (pareceSenha(registro.observacao)) { registro.observacao = ''; avisos.push('A observação parece uma senha: não foi importada. Guarde senhas num cofre (ex.: Passbolt).'); }
-      if (!registro.nome) return { linha: r.linha, acao: 'erro', registro, avisos: [...avisos, 'Sem nome: linha ignorada.'], mudancas: [] };
-      const chave = chaveSistema(registro);
-      const acao = ja.has(chave) || vistos.has(chave) ? 'igual' : 'criar';
-      vistos.add(chave);
-      return { linha: r.linha, acao, registro, avisos, mudancas: [] };
-    });
-    return { linhas, colunasIgnoradas };
-  }
-  function aplicarSistemas(previa, existentes, escolhidas) {
-    let criados = 0;
-    for (const l of previa.linhas) {
-      if (!escolhidas.has(l.linha) || l.acao !== 'criar') continue;
-      existentes.push({ id: novoId('s'), ...l.registro });
-      criados += 1;
-    }
-    return { criados, atualizados: 0 };
-  }
-
   // ---------------- tela (só no navegador) ----------------
   const ALVOS = {
     ag: { nome: 'agências', local: true }, rv: { nome: 'rodoviárias', local: true }, gr: { nome: 'garagens', local: true },
-    sys: { nome: 'sistemas de TI', local: false },
   };
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ROTULO = { criar: 'Criar', atualizar: 'Atualizar', juntar: 'Juntar', igual: 'Igual (nada muda)', erro: 'Erro' };
 
   function dados(tipo) {
     // Funções globais do agencias.html.
-    if (tipo === 'sys') return sistemas; // eslint-disable-line no-undef
     return getLocationDataset(tipo); // eslint-disable-line no-undef
   }
   function gravar(tipo) {
     /* eslint-disable no-undef */
-    if (tipo === 'sys') { saveSistemas(); renderSistemas(); return; }
     saveLocalByTipo(tipo);
     if (tipo === 'ag') render(); else if (tipo === 'rv') locRodoviarias.refresh(); else locGaragens.refresh();
     /* eslint-enable no-undef */
@@ -295,7 +258,7 @@ const SIGP_IMPORTAR_CSV = (() => {
 
   function mostrarPrevia(tipo, texto, nomeArquivo) {
     const alvo = ALVOS[tipo];
-    const previa = alvo.local ? previaLocais(texto, dados(tipo)) : previaSistemas(texto, dados(tipo));
+    const previa = previaLocais(texto, dados(tipo));
     document.getElementById('sigpCsvOverlay')?.remove();
     const overlay = document.createElement('div');
     overlay.id = 'sigpCsvOverlay';
@@ -333,7 +296,7 @@ const SIGP_IMPORTAR_CSV = (() => {
       botao.onclick = () => {
         const escolhidas = new Set([...overlay.querySelectorAll('[data-role="csv-linha"]:checked')].map((c) => Number(c.value)));
         const lista = dados(tipo);
-        const r = alvo.local ? aplicarLocais(previa, lista, escolhidas) : aplicarSistemas(previa, lista, escolhidas);
+        const r = aplicarLocais(previa, lista, escolhidas);
         gravar(tipo);
         overlay.remove();
         // eslint-disable-next-line no-undef
@@ -342,7 +305,7 @@ const SIGP_IMPORTAR_CSV = (() => {
     }
   }
 
-  return { lerCsv, previaLocais, aplicarLocais, previaSistemas, aplicarSistemas, paraLocal, mesclarLocal, abrir };
+  return { lerCsv, previaLocais, aplicarLocais, paraLocal, mesclarLocal, abrir };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = SIGP_IMPORTAR_CSV;

@@ -1384,8 +1384,7 @@
     </div>
     <div class="toolbar" id="toolbar_rv" style="display:none"></div>
     <div class="toolbar" id="toolbar_gr" style="display:none"></div>
-    <div class="toolbar" id="toolbar_sys" style="display:none"></div>
-    <div class="toolbar" id="toolbar_geral" style="display:none">
+        <div class="toolbar" id="toolbar_geral" style="display:none">
       <button class="ghost small" id="btnAccount_geral" title="Conta">⚙</button>
       <button class="ghost small" id="btnLogout_geral">Sair</button>
     </div>
@@ -1393,48 +1392,15 @@
       <button class="ghost small" id="btnAccount_config" title="Conta">⚙</button>
       <button class="ghost small" id="btnLogout_config">Sair</button>
     </div>
-    <div class="toolbar" id="toolbarNotas">
-      <button class="primary small" id="btnExportTudo">⬇ Exportar dados</button>
-      <button class="ghost small" id="btnImportTudo">⬆ Importar dados</button>
-      <input type="file" id="importTudoFile" accept="application/json" style="display:none">
-      <button class="ghost small" id="btnAccount2" title="Conta">⚙</button>
-      <button class="ghost small" id="btnLogout2">Sair</button>
-    </div>
-    <div class="toolbar" id="toolbarAgendaServicos" style="display:none">
-      <button class="ghost small" id="btnAccount3" title="Conta">⚙</button>
-      <button class="ghost small" id="btnLogout3">Sair</button>
-    </div>
-    <div class="toolbar" id="toolbarOS" style="display:none">
-      <input type="text" id="os_search" placeholder="Buscar por protocolo, empresa, cidade, executor...">
-      <select class="f" id="os_filtroStatus" style="max-width:170px; min-width:140px">
-        <option value="">Todos os status</option>
-        <option>Aberta</option>
-        <option>Em Andamento</option>
-        <option>Concluída</option>
-        <option>Cancelada</option>
-      </select>
-      <button class="primary" id="btnNovaOS">+ Nova OS</button>
-      <button class="ghost small" id="btnAccountOS" title="Conta">⚙</button>
-      <button class="ghost small" id="btnLogoutOS">Sair</button>
-    </div>
-    <div class="toolbar" id="toolbarAgendaPessoal" style="display:none">
-      <button class="ghost small" id="btnAccount4" title="Conta">⚙</button>
-      <button class="ghost small" id="btnLogout4">Sair</button>
-    </div>
   </div>
   <nav class="tabs">
-    <button class="tab" data-view="agencias">Agências</button>
+    <button class="tab active" data-view="agencias">Agências</button>
     <button class="tab" data-view="rv">Rodoviárias</button>
     <button class="tab" data-view="gr">Garagens</button>
-    <button class="tab active" data-view="notas">Notas</button>
     <button class="tab" data-view="notas-recebidas">Notas recebidas</button>
     <button class="tab" data-view="faturas">Faturas</button>
     <button class="tab" data-view="sig">SIG</button>
     <button class="tab" data-view="sie">SIE</button>
-    <button class="tab" data-view="os">Ordens de Serviço</button>
-    <button class="tab" data-view="agenda-servicos">Agenda Serviços</button>
-    <button class="tab" data-view="agenda-pessoal">Agenda Pessoal</button>
-    <button class="tab" data-view="sys">Sistemas de TI</button>
     <button class="tab" data-view="geral">Dashboard</button>
     <button class="tab" data-view="assistente">Assistente</button>
 <button class="tab" data-view="ia">Painel da IA</button>
@@ -1466,7 +1432,6 @@
 
   <div id="view_rv" style="display:none"></div>
   <div id="view_gr" style="display:none"></div>
-  <div id="view_sys" style="display:none"></div>
   <div id="view_geral" style="display:none"></div>
   <div id="view_sig" style="display:none"></div>
   <div id="view_sie" style="display:none"></div>
@@ -1557,107 +1522,9 @@
     </div>
   </div>
 
-  <div id="viewNotas">
-    <div id="backupBanner"></div>
-    <div class="dash-hoje" id="dashHoje"></div>
 
-    <div class="board" id="board">
-      <div class="board-col" data-col="fila">
-        <div class="board-col-head">
-          <span>Fila</span>
-          <span class="board-count" id="cnt_fila">0</span>
-        </div>
-        <div class="board-col-body" data-col="fila"></div>
-        <button class="ghost small board-add" data-col="fila">+ nova nota</button>
-      </div>
-      <div class="board-col" data-col="fazendo">
-        <div class="board-col-head">
-          <span>Fazendo</span>
-          <span class="board-count" id="cnt_fazendo">0</span>
-        </div>
-        <div class="board-col-body" data-col="fazendo"></div>
-        <button class="ghost small board-add" data-col="fazendo">+ nova nota</button>
-      </div>
-      <div class="board-col" data-col="feito">
-        <div class="board-col-head">
-          <span>Feito</span>
-          <span class="board-count" id="cnt_feito">0</span>
-        </div>
-        <div class="board-col-body" data-col="feito"></div>
-        <button class="ghost small board-add" data-col="feito">+ nova nota</button>
-      </div>
-    </div>
-    <div class="archive-bar" id="archiveBar" style="display:none">
-      <button class="ghost small" id="archiveToggle">🗄 Notas concluídas arquivadas automaticamente (<span id="archiveCount">0</span>) — ver</button>
-      <div class="archive-list" id="archiveList"></div>
-    </div>
-  </div>
 
-  <div id="viewOS" style="display:none">
-    <div class="os-brand">
-      <img src="" id="osBrandLogo" alt="Logo">
-      <div>
-        <h2>Ordens de Serviço</h2>
-        <div class="os-brand-sub">Controle interno de manutenções, inspeções e instalações</div>
-      </div>
-    </div>
-    <div class="count" id="os_count"></div>
-    <div class="os-list" id="os_list"></div>
-    <div class="empty" id="os_emptyState" style="display:none">
-      <b>Nenhuma ordem de serviço cadastrada ainda</b>
-      Clique em "+ Nova OS", ou use o botão "🧾 + Ordem de Serviço" numa nota vinculada a um local, na aba Notas.
-    </div>
-  </div>
 
-  <div id="viewAgendaServicos" style="display:none">
-    <div class="agenda-today" id="sv_agendaToday"></div>
-    <div class="agenda-wrap">
-      <div class="cal">
-        <div class="cal-head">
-          <button class="ghost small" id="sv_calPrev">‹</button>
-          <div class="cal-title" id="sv_calTitle"></div>
-          <button class="ghost small" id="sv_calNext">›</button>
-          <button class="ghost small" id="sv_calHoje">Hoje</button>
-        </div>
-        <div class="cal-weekdays">
-          <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
-        </div>
-        <div class="cal-grid" id="sv_calGrid"></div>
-      </div>
-      <div class="agenda-panel">
-        <div class="agenda-panel-head">
-          <span id="sv_panelDate">—</span>
-          <button class="primary small" id="sv_btnNovoEvento">+ compromisso</button>
-        </div>
-        <div class="agenda-list" id="sv_agendaList"></div>
-      </div>
-    </div>
-  </div>
-
-  <div id="viewAgendaPessoal" style="display:none">
-    <div class="agenda-today" id="ps_agendaToday"></div>
-    <div class="agenda-wrap">
-      <div class="cal">
-        <div class="cal-head">
-          <button class="ghost small" id="ps_calPrev">‹</button>
-          <div class="cal-title" id="ps_calTitle"></div>
-          <button class="ghost small" id="ps_calNext">›</button>
-          <button class="ghost small" id="ps_calHoje">Hoje</button>
-        </div>
-        <div class="cal-weekdays">
-          <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
-        </div>
-        <div class="cal-grid" id="ps_calGrid"></div>
-      </div>
-      <div class="agenda-panel">
-        <div class="agenda-panel-head">
-          <span id="ps_panelDate">—</span>
-          <button class="primary small" id="ps_btnNovoEvento">+ compromisso</button>
-        </div>
-        <div class="agenda-list" id="ps_agendaList"></div>
-      </div>
-    </div>
-  </div>
 </main>
 </div>
 
@@ -1763,269 +1630,11 @@
   </div>
 </div>
 
-<div class="overlay" id="sv_overlayEvento">
-  <div class="modal">
-    <h2 id="sv_eventoModalTitle">Novo compromisso</h2>
-    <div class="sub">Os campos ficam salvos automaticamente ao clicar em Salvar.</div>
-    <form id="sv_formEvento">
-      <div class="field-grid">
-        <div class="full">
-          <label>Título</label>
-          <input class="f" type="text" id="sv_ev_titulo" required>
-        </div>
-        <div>
-          <label>Data</label>
-          <input class="f mono-in" type="date" id="sv_ev_data" required>
-        </div>
-        <div>
-          <label>Horário (opcional)</label>
-          <input class="f mono-in" type="time" id="sv_ev_hora">
-        </div>
-        <div>
-          <label>Tipo</label>
-          <select class="f" id="sv_ev_tipo">
-            <option value="visita">Visita técnica</option>
-            <option value="reuniao">Reunião</option>
-            <option value="lembrete">Lembrete</option>
-            <option value="outro">Outro</option>
-          </select>
-        </div>
-        <div>
-          <label>Vincular a um local (opcional)</label>
-          <select class="f" id="sv_ev_agencia">
-            <option value="">— nenhum —</option>
-          </select>
-        </div>
-        <div class="full">
-          <label>Observações</label>
-          <textarea class="f" id="sv_ev_obs"></textarea>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="ghost" id="sv_btnDeleteEvento" style="display:none;color:var(--danger);border-color:var(--danger)">Excluir</button>
-        <div class="right">
-          <button type="button" class="ghost" id="sv_btnCancelEvento">Cancelar</button>
-          <button type="submit" class="primary">Salvar</button>
-        </div>
-      </div>
-    </form>
-  </div>
-</div>
 
-<div class="overlay" id="ps_overlayEvento">
-  <div class="modal">
-    <h2 id="ps_eventoModalTitle">Novo compromisso pessoal</h2>
-    <div class="sub">Os campos ficam salvos automaticamente ao clicar em Salvar.</div>
-    <form id="ps_formEvento">
-      <div class="field-grid">
-        <div class="full">
-          <label>Título</label>
-          <input class="f" type="text" id="ps_ev_titulo" required>
-        </div>
-        <div>
-          <label>Data</label>
-          <input class="f mono-in" type="date" id="ps_ev_data" required>
-        </div>
-        <div>
-          <label>Horário (opcional)</label>
-          <input class="f mono-in" type="time" id="ps_ev_hora">
-        </div>
-        <div>
-          <label>Categoria</label>
-          <select class="f" id="ps_ev_tipo">
-            <option value="compromisso">Compromisso</option>
-            <option value="saude">Saúde</option>
-            <option value="financeiro">Financeiro</option>
-            <option value="lazer">Lazer</option>
-            <option value="lembrete">Lembrete</option>
-          </select>
-        </div>
-        <div class="full">
-          <label>Observações</label>
-          <textarea class="f" id="ps_ev_obs"></textarea>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="ghost" id="ps_btnDeleteEvento" style="display:none;color:var(--danger);border-color:var(--danger)">Excluir</button>
-        <div class="right">
-          <button type="button" class="ghost" id="ps_btnCancelEvento">Cancelar</button>
-          <button type="submit" class="primary">Salvar</button>
-        </div>
-      </div>
-    </form>
-  </div>
-</div>
 
-<div class="overlay" id="overlayOS">
-  <div class="modal">
-    <div class="os-modal-head">
-      <img src="" id="osModalLogo" alt="Logo">
-      <div>
-        <h2 id="osModalTitle">Nova Ordem de Serviço</h2>
-        <div class="sub" id="osModalProtocolo">Protocolo: será gerado ao salvar</div>
-      </div>
-    </div>
-    <div class="os-aviso">⚠️ Documento de controle interno — uso exclusivamente administrativo.</div>
-    <form id="formOS">
-      <div class="field-grid">
-        <div>
-          <label>Tipo de Serviço</label>
-          <select class="f" id="os_f_tipoServico">
-            <option>Manutenção</option>
-            <option>Inspeção</option>
-            <option>Instalação</option>
-            <option>Avaliação</option>
-            <option>Evento</option>
-            <option>Outro</option>
-          </select>
-        </div>
-        <div id="os_tipoServicoOutroWrap" style="display:none">
-          <label>Especifique o tipo de serviço</label>
-          <input class="f" type="text" id="os_f_tipoServicoOutro">
-        </div>
-
-        <div>
-          <label>Tipo de Local</label>
-          <select class="f" id="os_f_tipoLocal">
-            <option>Rodoviária</option>
-            <option>Agência</option>
-            <option>Garagem</option>
-            <option>Outro</option>
-          </select>
-        </div>
-        <div id="os_tipoLocalOutroWrap" style="display:none">
-          <label>Especifique o local</label>
-          <input class="f" type="text" id="os_f_tipoLocalOutro">
-        </div>
-
-        <div class="full">
-          <label>Empresa / Unidade</label>
-          <input class="f" type="text" id="os_f_empresaUnidade" placeholder="Ex: Expresso Brasileiro, Cidade Sol...">
-        </div>
-        <div>
-          <label>Cidade</label>
-          <input class="f" type="text" id="os_f_cidade" placeholder="Ex: Eunápolis">
-        </div>
-        <div>
-          <label>Nº de Identificação (opcional)</label>
-          <input class="f" type="text" id="os_f_numeroIdentificacao">
-        </div>
-        <div class="full">
-          <label>Endereço (opcional)</label>
-          <input class="f" type="text" id="os_f_endereco">
-        </div>
-
-        <div class="section-label">Prazos e Status</div>
-        <div>
-          <label>Data de Emissão</label>
-          <input class="f mono-in" type="date" id="os_f_dataEmissao">
-        </div>
-        <div>
-          <label>Status</label>
-          <select class="f" id="os_f_status">
-            <option>Aberta</option>
-            <option>Em Andamento</option>
-            <option>Concluída</option>
-            <option>Cancelada</option>
-          </select>
-        </div>
-        <div>
-          <label>Início Previsto</label>
-          <input class="f mono-in" type="date" id="os_f_prazoInicio">
-        </div>
-        <div>
-          <label>Conclusão Prevista</label>
-          <input class="f mono-in" type="date" id="os_f_prazoConclusao">
-        </div>
-
-        <div class="full">
-          <label>Descrição do Serviço Solicitado</label>
-          <textarea class="f" id="os_f_descricao"></textarea>
-        </div>
-        <div class="full">
-          <label>Diagnóstico Técnico</label>
-          <textarea class="f" id="os_f_diagnostico"></textarea>
-        </div>
-        <div class="full">
-          <label>Serviço Executado</label>
-          <textarea class="f" id="os_f_executado"></textarea>
-        </div>
-
-        <div class="section-label">Executor do Serviço</div>
-        <div>
-          <label>Nome do Executor / Técnico</label>
-          <input class="f" type="text" id="os_f_executorNome">
-        </div>
-        <div>
-          <label>Vínculo</label>
-          <select class="f" id="os_f_executorTipo">
-            <option>Funcionário Interno</option>
-            <option>Terceirizado</option>
-          </select>
-        </div>
-        <div id="os_executorEmpresaWrap" style="display:none">
-          <label>Empresa Terceirizada (se houver)</label>
-          <input class="f" type="text" id="os_f_executorEmpresa" placeholder="Ex: Águia Monitoramento">
-        </div>
-        <div>
-          <label>Telefone do Executor</label>
-          <input class="f" type="text" id="os_f_executorTelefone">
-        </div>
-        <div>
-          <label>CPF do Executor</label>
-          <input class="f" type="text" id="os_f_executorCpf">
-        </div>
-
-        <div class="section-label">Anexos <span class="hint">fotos, documentos e backups (Mikrotik, TP-Link, etc)</span></div>
-        <div class="full">
-          <div class="note-fotos" id="os_fotos"></div>
-          <button type="button" class="ghost small" id="btnAnexarOS" style="margin-top:8px">📎 Anexar arquivo</button>
-          <div class="hint" id="os_anexosHint" style="margin-top:6px">Salve a OS primeiro para poder anexar fotos ou PDFs.</div>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="ghost" id="btnDeleteOS" style="display:none;color:var(--danger);border-color:var(--danger)">Excluir OS</button>
-        <div class="right">
-          <button type="button" class="ghost" id="btnImprimirOS" style="display:none">🖨 Imprimir / Exportar PDF</button>
-          <button type="button" class="ghost" id="btnCancelOS">Cancelar</button>
-          <button type="submit" class="primary">Salvar</button>
-        </div>
-      </div>
-    </form>
-  </div>
-</div>
 
 <div id="osPrintArea"></div>
 
-<div class="overlay" id="overlayFoto">
-  <div class="modal" style="max-width:420px">
-    <h2>Anexar arquivo</h2>
-    <div class="sub">Fotos, relatórios (PDF/Word), planilhas, ou backups de equipamentos (Mikrotik, TP-Link, switches, etc).</div>
-    <form id="formFoto">
-      <div class="field-grid">
-        <div class="full">
-          <label>Título do anexo (obrigatório)</label>
-          <input class="f" type="text" id="foto_titulo" required placeholder="Ex: Backup Mikrotik — Garagem Centro">
-        </div>
-        <div class="full">
-          <label>Arquivo</label>
-          <input class="f" type="file" id="foto_arquivo" accept="image/*,application/pdf,.pdf,.doc,.docx,.xls,.xlsx,.txt,.backup,.rsc,.cfg,.conf,.bin,.zip,.rar,.7z" required>
-          <div class="hint">Aceita qualquer tipo de arquivo — imagens, documentos, planilhas e backups de configuração.</div>
-        </div>
-        <div class="full" id="foto_previewWrap" style="display:none">
-          <img id="foto_preview" style="max-width:100%; border-radius:6px; max-height:200px; object-fit:contain">
-        </div>
-      </div>
-      <div class="modal-actions">
-        <div></div>
-        <div class="right">
-          <button type="button" class="ghost" id="btnCancelFoto">Cancelar</button>
-          <button type="submit" class="primary" id="btnSalvarFoto">Salvar anexo</button>
-        </div>
-      </div>
-    </form>
-  </div>
-</div>
 
 <div class="overlay" id="overlayPdfViewer">
   <div class="modal pdf-viewer-modal">
@@ -2040,22 +1649,6 @@
   </div>
 </div>
 
-<div class="overlay" id="overlayTarefas">
-  <div class="modal" style="max-width:520px">
-    <h2>Tarefas</h2>
-    <div class="task-preview" id="tarefasNotaPreview"></div>
-    <div class="task-list" id="tarefasTreeRoot"></div>
-    <div class="task-add-row">
-      <button type="button" class="ghost small" id="btnAddSubtarefa">+ sub-tarefa</button>
-    </div>
-    <div class="modal-actions" style="margin-top:20px">
-      <div></div>
-      <div class="right">
-        <button type="button" class="primary" id="btnFecharTarefas">Fechar</button>
-      </div>
-    </div>
-  </div>
-</div>
 
 <div id="lightbox">
   <img id="lb_img" src="">
@@ -2067,11 +1660,7 @@
 <div class="overlay" id="overlayFaturaAlerta">
   <div class="modal" style="max-width:440px">
     <h2>☀ Resumo do dia</h2>
-    <div class="sub">Compromissos de hoje e faturas vencendo, reunidos num só lugar.</div>
-    <div id="resumoCompromissosWrap" style="display:none; margin-bottom:16px">
-      <div class="section-label" style="border-top:none; padding-top:0; margin-top:0">Compromissos de hoje</div>
-      <div id="resumoCompromissosList" class="agenda-list"></div>
-    </div>
+    <div class="sub">Faturas vencendo nos próximos dias.</div>
     <div id="resumoFaturasWrap" style="display:none">
       <div class="section-label" style="border-top:none; padding-top:0; margin-top:0">Faturas vencendo</div>
       <div id="faturaAlertaList" class="agenda-list" style="margin-bottom:18px"></div>
@@ -2111,10 +1700,6 @@
     </div>
     <div class="modal-actions">
       <button type="button" class="ghost" id="localDetalheEditar">Editar cadastro</button>
-      <div class="right">
-        <button type="button" class="ghost small" id="localDetalheNota">+ nota vinculada</button>
-        <button type="button" class="primary small" id="localDetalheCompromisso">+ compromisso</button>
-      </div>
     </div>
   </div>
 </div>
@@ -2153,19 +1738,14 @@ const SIGP_VERSION = '1.0.0';
 const SIGP_BUILD_DATE = '2026-09-10';
 
 const STORAGE_KEY = 'ti_agencias_v1';
-const NOTES_KEY = 'sigp_notes_v1';
 let data = [];
-let notes = [];
 let editingId = null;
 
 // ---- configurações (antes fixas no código) ----
 const CONFIG_KEY = 'sigp_config_v1';
 const CONFIG_DEFAULTS = {
   winboxPath: 'C:\\Winbox\\winbox64.exe',
-  fotosPathHint: 'Documentos\\SIGp\\dir',
-  alertaFaturaDias: 7,
-  arquivarNotasDias: 7,
-  backupLembreteDias: 14
+  alertaFaturaDias: 7
 };
 let CONFIG = { ...CONFIG_DEFAULTS };
 function loadConfig(){
@@ -2187,66 +1767,6 @@ function logActivity(acao, detalhe, localRef){
   if(activityLog.length > 500) activityLog = activityLog.slice(0,500);
   localStorage.setItem(LOG_KEY, JSON.stringify(activityLog));
 }
-
-const NOTE_COLORS = ['#e0c34e', '#d97ba0', '#6fae76', '#5b9bd9', '#d98a4e'];
-
-function loadNotes(){
-  try{
-    const raw = localStorage.getItem(NOTES_KEY);
-    notes = raw ? JSON.parse(raw) : [];
-  }catch(e){ notes = []; }
-  let changed = false;
-  notes.forEach(n=>{
-    if(!n.criadoEm){ n.criadoEm = Date.now(); changed = true; }
-    if(!n.modificadoEm){ n.modificadoEm = n.criadoEm; changed = true; }
-    if(n.statusModificadoEm === undefined){ n.statusModificadoEm = n.concluidoEm || n.criadoEm; changed = true; }
-    if(!Array.isArray(n.fotos)){ n.fotos = []; changed = true; }
-    if(!Array.isArray(n.subtarefas)){ n.subtarefas = []; changed = true; }
-    if(n.observacao === undefined){ n.observacao = ''; changed = true; }
-  });
-  if(changed) saveNotes();
-}
-function saveNotes(){ localStorage.setItem(NOTES_KEY, JSON.stringify(notes)); }
-
-
-// ---------------- Ordens de Serviço ----------------
-const OS_LOGO_B64 = 'data:image/jpeg;base64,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';
-const OS_KEY = 'sigp_os_v1';
-const OS_CONTADOR_KEY = 'sigp_os_contador_v1';
-const OS_EMPRESA_KEY = 'sigp_os_empresa_v1';
-const OS_EMPRESA_DEFAULTS = { razaoSocial: 'Grupo Brasileiro', cnpj: '', endereco: '', telefone: '', email: '' };
-const OS_TIPO_SERVICO = ['Manutenção', 'Inspeção', 'Instalação', 'Avaliação', 'Evento', 'Outro'];
-const OS_TIPO_LOCAL = ['Rodoviária', 'Agência', 'Garagem', 'Outro'];
-const OS_STATUS = ['Aberta', 'Em Andamento', 'Concluída', 'Cancelada'];
-const OS_EXECUTOR_TIPO = ['Funcionário Interno', 'Terceirizado'];
-
-let ordensServico = [];
-
-function loadOS(){
-  try{
-    const raw = localStorage.getItem(OS_KEY);
-    ordensServico = raw ? JSON.parse(raw) : [];
-  }catch(e){ ordensServico = []; }
-  let changed = false;
-  ordensServico.forEach(o=>{
-    if(!Array.isArray(o.anexos)){ o.anexos = []; changed = true; }
-    if(!o.criadoEm){ o.criadoEm = Date.now(); changed = true; }
-    if(!o.modificadoEm){ o.modificadoEm = o.criadoEm; changed = true; }
-  });
-  if(changed) saveOS();
-}
-function saveOS(){ localStorage.setItem(OS_KEY, JSON.stringify(ordensServico)); }
-
-function getEmpresaOS(){
-  try{
-    const raw = JSON.parse(localStorage.getItem(OS_EMPRESA_KEY));
-    return { ...OS_EMPRESA_DEFAULTS, ...(raw||{}) };
-  }catch(e){ return { ...OS_EMPRESA_DEFAULTS }; }
-}
-function salvarEmpresaOS(dados){
-  localStorage.setItem(OS_EMPRESA_KEY, JSON.stringify({ ...OS_EMPRESA_DEFAULTS, ...dados }));
-}
-
 
 // ---------------- Webhook / Integração n8n ----------------
 const WEBHOOK_CONFIG_KEY = 'sigp_webhook_config_v1';
@@ -2479,350 +1999,6 @@ function renderWebhookPainel(){
   }
 }
 
-function gerarProtocoloOS(){
-  const ano = new Date().getFullYear();
-  let contador = {};
-  try{ contador = JSON.parse(localStorage.getItem(OS_CONTADOR_KEY)) || {}; }catch(e){ contador = {}; }
-  const atual = (contador[ano] || 0) + 1;
-  contador[ano] = atual;
-  localStorage.setItem(OS_CONTADOR_KEY, JSON.stringify(contador));
-  return `OS-${ano}-${String(atual).padStart(6, '0')}`;
-}
-
-function osStatusClass(status){
-  return 'os-status-' + String(status||'').toLowerCase()
-    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-    .replace(/\s+/g,'-');
-}
-
-function renderOS(){
-  const term = (document.getElementById('os_search').value || '').trim().toLowerCase();
-  const filtroStatus = document.getElementById('os_filtroStatus').value || '';
-  const list = document.getElementById('os_list');
-  list.innerHTML = '';
-
-  let items = [...ordensServico].sort((a,b)=> (b.criadoEm||0) - (a.criadoEm||0));
-  if(filtroStatus) items = items.filter(o=> o.status === filtroStatus);
-  if(term){
-    items = items.filter(o=>{
-      const alvo = [o.protocolo, o.numeroIdentificacao, o.empresaUnidade, o.cidade, o.executorNome, o.executorEmpresa, o.tipoServico, o.tipoLocal].join(' ').toLowerCase();
-      return alvo.includes(term);
-    });
-  }
-
-  document.getElementById('os_count').textContent = `${items.length} ordem(ns) de serviço`;
-  document.getElementById('os_emptyState').style.display = items.length ? 'none' : '';
-
-  items.forEach(o=>{
-    const card = document.createElement('div');
-    card.className = 'os-card ' + osStatusClass(o.status);
-
-    const head = document.createElement('div');
-    head.className = 'os-card-head';
-    const left = document.createElement('div');
-    const protocoloSpan = document.createElement('span');
-    protocoloSpan.className = 'os-protocolo';
-    protocoloSpan.textContent = o.protocolo;
-    const badge = document.createElement('span');
-    badge.className = 'os-badge ' + osStatusClass(o.status);
-    badge.textContent = o.status;
-    left.append(protocoloSpan, badge);
-    const tipoSpan = document.createElement('div');
-    tipoSpan.className = 'os-tipo';
-    tipoSpan.textContent = o.tipoServico || '-';
-    head.append(left, tipoSpan);
-
-    const body = document.createElement('div');
-    body.className = 'os-card-body';
-    const linha1 = document.createElement('div');
-    linha1.innerHTML = `<b>${esc(o.empresaUnidade || '-')}</b> · ${esc(o.cidade || '-')} <span class="text-dim">(${esc(o.tipoLocal || '-')})</span>`;
-    const desc = document.createElement('div');
-    desc.className = 'os-desc';
-    const descTexto = o.descricaoSolicitado || '';
-    desc.textContent = descTexto.slice(0,150) + (descTexto.length > 150 ? '…' : '');
-    const meta = document.createElement('div');
-    meta.className = 'os-meta';
-    meta.textContent = `Executor: ${o.executorNome || '-'}${o.executorEmpresa ? ' ('+o.executorEmpresa+')' : ''} · Prazo: ${formatDateBR(o.prazoInicio) || '-'} → ${formatDateBR(o.prazoConclusao) || '-'}`;
-    body.append(linha1, desc, meta);
-
-    const actions = document.createElement('div');
-    actions.className = 'os-card-actions';
-    const btnAbrir = document.createElement('button');
-    btnAbrir.type = 'button'; btnAbrir.className = 'ghost small';
-    btnAbrir.textContent = 'Abrir / Editar';
-    btnAbrir.onclick = ()=> openOSModal(o.id);
-    const btnImprimir = document.createElement('button');
-    btnImprimir.type = 'button'; btnImprimir.className = 'ghost small';
-    btnImprimir.textContent = '🖨 Imprimir';
-    btnImprimir.onclick = ()=> imprimirOS(o.id);
-    actions.append(btnAbrir, btnImprimir);
-
-    card.append(head, body, actions);
-    list.appendChild(card);
-  });
-}
-document.getElementById('os_search').addEventListener('input', renderOS);
-document.getElementById('os_filtroStatus').addEventListener('change', renderOS);
-document.getElementById('btnNovaOS').onclick = ()=> openOSModal(null);
-
-function fillOSSelectWithOutro(selectEl, outroInputEl, valor, opcoesPadrao){
-  if(!valor){
-    selectEl.value = opcoesPadrao[0];
-    outroInputEl.value = '';
-  }else if(opcoesPadrao.includes(valor)){
-    selectEl.value = valor;
-    outroInputEl.value = '';
-  }else{
-    selectEl.value = 'Outro';
-    outroInputEl.value = valor;
-  }
-}
-
-function toggleOSOutroFields(){
-  document.getElementById('os_tipoServicoOutroWrap').style.display =
-    document.getElementById('os_f_tipoServico').value === 'Outro' ? '' : 'none';
-  document.getElementById('os_tipoLocalOutroWrap').style.display =
-    document.getElementById('os_f_tipoLocal').value === 'Outro' ? '' : 'none';
-  document.getElementById('os_executorEmpresaWrap').style.display =
-    document.getElementById('os_f_executorTipo').value === 'Terceirizado' ? '' : 'none';
-}
-document.getElementById('os_f_tipoServico').addEventListener('change', toggleOSOutroFields);
-document.getElementById('os_f_tipoLocal').addEventListener('change', toggleOSOutroFields);
-document.getElementById('os_f_executorTipo').addEventListener('change', toggleOSOutroFields);
-
-function renderOSAnexos(anexos){
-  const wrap = document.getElementById('os_fotos');
-  wrap.innerHTML = '';
-  (anexos || []).forEach(f=>{
-    if(f.tipo === 'pdf'){
-      const pdf = document.createElement('button');
-      pdf.type = 'button'; pdf.className = 'note-pdf'; pdf.title = 'Abrir relatório PDF';
-      pdf.textContent = '📄 ' + (f.nomeArquivo || f.titulo || 'Relatório PDF');
-      pdf.onclick = ()=> openPdfAttachment(f);
-      wrap.appendChild(pdf);
-    }else if(f.tipo === 'arquivo'){
-      const info = iconeEDescricaoArquivo(f.nomeArquivo);
-      const btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'note-file'; btn.title = `Baixar ${info.label}`;
-      btn.textContent = `${info.icone} ${f.nomeArquivo || f.titulo || info.label}`;
-      btn.onclick = ()=> baixarAnexoGenerico(f);
-      wrap.appendChild(btn);
-    }else{
-      const thumb = document.createElement('img');
-      thumb.src = f.thumb; thumb.className = 'note-foto-thumb'; thumb.title = f.titulo;
-      thumb.onclick = ()=> openLightbox(f);
-      wrap.appendChild(thumb);
-    }
-  });
-}
-
-let editingOSId = null;
-
-function openOSModal(osId, prefill){
-  editingOSId = osId || null;
-  const o = osId ? ordensServico.find(x=>x.id===osId) : null;
-  prefill = (!o && prefill) ? prefill : null;
-
-  document.getElementById('osModalTitle').textContent = o ? 'Ordem de Serviço' : 'Nova Ordem de Serviço';
-  document.getElementById('osModalProtocolo').textContent = o ? `Protocolo: ${o.protocolo}` : 'Protocolo: será gerado ao salvar';
-  document.getElementById('btnDeleteOS').style.display = o ? '' : 'none';
-  document.getElementById('btnImprimirOS').style.display = o ? '' : 'none';
-  document.getElementById('btnAnexarOS').style.display = o ? '' : 'none';
-  document.getElementById('os_anexosHint').style.display = o ? 'none' : '';
-
-  document.getElementById('os_f_numeroIdentificacao').value = o?.numeroIdentificacao || '';
-  document.getElementById('os_f_dataEmissao').value = o?.dataEmissao || todayISO();
-  fillOSSelectWithOutro(document.getElementById('os_f_tipoServico'), document.getElementById('os_f_tipoServicoOutro'), o?.tipoServico || '', OS_TIPO_SERVICO);
-  fillOSSelectWithOutro(document.getElementById('os_f_tipoLocal'), document.getElementById('os_f_tipoLocalOutro'), o?.tipoLocal || prefill?.tipoLocal || '', OS_TIPO_LOCAL);
-  document.getElementById('os_f_empresaUnidade').value = o?.empresaUnidade || prefill?.empresaUnidade || '';
-  document.getElementById('os_f_cidade').value = o?.cidade || prefill?.cidade || '';
-  document.getElementById('os_f_endereco').value = o?.endereco || prefill?.endereco || '';
-  document.getElementById('os_f_prazoInicio').value = o?.prazoInicio || '';
-  document.getElementById('os_f_prazoConclusao').value = o?.prazoConclusao || '';
-  document.getElementById('os_f_status').value = o?.status || 'Aberta';
-  document.getElementById('os_f_descricao').value = o?.descricaoSolicitado || prefill?.descricaoSolicitado || '';
-  document.getElementById('os_f_diagnostico').value = o?.diagnostico || '';
-  document.getElementById('os_f_executado').value = o?.executado || '';
-  document.getElementById('os_f_executorNome').value = o?.executorNome || '';
-  document.getElementById('os_f_executorTipo').value = o?.executorTipo || 'Funcionário Interno';
-  document.getElementById('os_f_executorEmpresa').value = o?.executorEmpresa || '';
-  document.getElementById('os_f_executorTelefone').value = o?.executorTelefone || '';
-  document.getElementById('os_f_executorCpf').value = o?.executorCpf || '';
-
-  toggleOSOutroFields();
-  renderOSAnexos(o ? o.anexos : []);
-
-  document.getElementById('overlayOS').dataset.noteId = (o ? o.noteId : prefill?.noteId) || '';
-  document.getElementById('overlayOS').classList.add('open');
-  document.getElementById('os_f_empresaUnidade').focus();
-}
-function closeOSModal(){
-  document.getElementById('overlayOS').classList.remove('open');
-  editingOSId = null;
-}
-document.getElementById('btnCancelOS').onclick = closeOSModal;
-document.getElementById('btnAnexarOS').onclick = ()=>{ if(editingOSId) openAttachModal('os', editingOSId); };
-
-document.getElementById('formOS').addEventListener('submit', (e)=>{
-  e.preventDefault();
-  const tipoServicoSel = document.getElementById('os_f_tipoServico').value;
-  const tipoLocalSel = document.getElementById('os_f_tipoLocal').value;
-  const executorTipoSel = document.getElementById('os_f_executorTipo').value;
-  const empresaUnidade = document.getElementById('os_f_empresaUnidade').value.trim();
-  const cidade = document.getElementById('os_f_cidade').value.trim();
-  const descricaoSolicitado = document.getElementById('os_f_descricao').value.trim();
-
-  if(!empresaUnidade || !cidade || !descricaoSolicitado){
-    toast('Preencha ao menos Empresa/Unidade, Cidade e a descrição do serviço solicitado');
-    return;
-  }
-
-  const dadosOS = {
-    numeroIdentificacao: document.getElementById('os_f_numeroIdentificacao').value.trim(),
-    dataEmissao: document.getElementById('os_f_dataEmissao').value || todayISO(),
-    tipoServico: tipoServicoSel === 'Outro'
-      ? (document.getElementById('os_f_tipoServicoOutro').value.trim() || 'Outro')
-      : tipoServicoSel,
-    tipoLocal: tipoLocalSel === 'Outro'
-      ? (document.getElementById('os_f_tipoLocalOutro').value.trim() || 'Outro')
-      : tipoLocalSel,
-    empresaUnidade,
-    cidade,
-    endereco: document.getElementById('os_f_endereco').value.trim(),
-    prazoInicio: document.getElementById('os_f_prazoInicio').value,
-    prazoConclusao: document.getElementById('os_f_prazoConclusao').value,
-    status: document.getElementById('os_f_status').value,
-    descricaoSolicitado,
-    diagnostico: document.getElementById('os_f_diagnostico').value.trim(),
-    executado: document.getElementById('os_f_executado').value.trim(),
-    executorNome: document.getElementById('os_f_executorNome').value.trim(),
-    executorTipo: executorTipoSel,
-    executorEmpresa: executorTipoSel === 'Terceirizado' ? document.getElementById('os_f_executorEmpresa').value.trim() : '',
-    executorTelefone: document.getElementById('os_f_executorTelefone').value.trim(),
-    executorCpf: document.getElementById('os_f_executorCpf').value.trim(),
-  };
-
-  const noteId = document.getElementById('overlayOS').dataset.noteId || null;
-
-  if(editingOSId){
-    const idx = ordensServico.findIndex(x=>x.id===editingOSId);
-    if(idx > -1){
-      ordensServico[idx] = {...ordensServico[idx], ...dadosOS, modificadoEm: Date.now()};
-    }
-    saveOS();
-    renderOS();
-    closeOSModal();
-    toast('Ordem de Serviço atualizada');
-  }else{
-    const novaOS = {
-      id: uid(),
-      protocolo: gerarProtocoloOS(),
-      anexos: [],
-      noteId: noteId || null,
-      criadoEm: Date.now(),
-      modificadoEm: Date.now(),
-      ...dadosOS,
-    };
-    ordensServico.push(novaOS);
-    saveOS();
-    if(noteId){
-      const n = notes.find(x=>x.id===noteId);
-      if(n){ n.ordemServicoId = novaOS.id; saveNotes(); renderNotes(); }
-    }
-    renderOS();
-    closeOSModal();
-    toast(`Ordem de Serviço criada: ${novaOS.protocolo}`);
-  }
-});
-
-document.getElementById('btnDeleteOS').onclick = ()=>{
-  if(!editingOSId) return;
-  if(confirm('Excluir esta Ordem de Serviço? Essa ação não pode ser desfeita.')){
-    const os = ordensServico.find(x=>x.id===editingOSId);
-    if(os && os.noteId){
-      const n = notes.find(x=>x.id===os.noteId);
-      if(n){ n.ordemServicoId = null; saveNotes(); renderNotes(); }
-    }
-    ordensServico = ordensServico.filter(x=>x.id!==editingOSId);
-    saveOS();
-    renderOS();
-    closeOSModal();
-    toast('Ordem de Serviço excluída');
-  }
-};
-
-function imprimirOS(id){
-  const o = ordensServico.find(x=>x.id===id);
-  if(!o) return;
-  const empresa = getEmpresaOS();
-  const pdfs = (o.anexos||[]).filter(a=> a.tipo === 'pdf');
-  const pdfsHtml = pdfs.length ? `<p><b>Documentos anexados (PDF):</b> ${pdfs.map(p=>esc(p.nomeArquivo||p.titulo)).join(', ')}</p>` : '';
-  const vinculo = o.executorTipo === 'Terceirizado' && o.executorEmpresa ? `Terceirizado — ${esc(o.executorEmpresa)}` : esc(o.executorTipo || '-');
-  const logoHtml = OS_LOGO_B64 ? `<img class="os-print-logo" src="${OS_LOGO_B64}">` : '';
-
-  document.getElementById('osPrintArea').innerHTML = `
-    <div class="os-print">
-      <div class="os-print-header">
-        ${logoHtml}
-        <div class="os-print-header-titulo">
-          <h1>ORDEM DE SERVIÇO</h1>
-          <div class="os-print-protocolo">Protocolo: ${esc(o.protocolo)}</div>
-        </div>
-      </div>
-      <div class="os-print-aviso">DOCUMENTO DE CONTROLE INTERNO — USO EXCLUSIVAMENTE ADMINISTRATIVO.<br></div>
-      <div class="os-print-empresa">
-        <b>${esc(empresa.razaoSocial || 'Empresa não configurada')}</b><br>
-        CNPJ: ${esc(empresa.cnpj || '-')}<br>
-        ${esc(empresa.endereco || '')}<br>
-        Tel: ${esc(empresa.telefone || '-')} | E-mail: ${esc(empresa.email || '-')}
-      </div>
-      <table class="os-print-table">
-        <tr><th>Protocolo</th><td>${esc(o.protocolo)}</td><th>Nº de Identificação</th><td>${esc(o.numeroIdentificacao||'-')}</td></tr>
-        <tr><th>Data de Emissão</th><td>${formatDateBR(o.dataEmissao)||'-'}</td><th>Status</th><td>${esc(o.status)}</td></tr>
-        <tr><th>Tipo</th><td>${esc(o.tipoServico||'-')}</td><th>Local</th><td>${esc(o.tipoLocal||'-')}</td></tr>
-      </table>
-      <h3>LOCAL DO SERVIÇO</h3>
-      <p><b>Empresa / Unidade:</b> ${esc(o.empresaUnidade||'-')}<br>
-      <b>Cidade:</b> ${esc(o.cidade||'-')}<br>
-      <b>Tipo de Local:</b> ${esc(o.tipoLocal||'-')}<br>
-      <b>Endereço:</b> ${esc(o.endereco||'-')}</p>
-      <h3>PRAZOS</h3>
-      <p>Início: ${formatDateBR(o.prazoInicio)||'-'} &nbsp;&nbsp; Conclusão: ${formatDateBR(o.prazoConclusao)||'-'}</p>
-      <h3>SERVIÇO SOLICITADO</h3><p>${esc(o.descricaoSolicitado||'-').replace(/\n/g,'<br>')}</p>
-      <h3>DIAGNÓSTICO TÉCNICO</h3><p>${esc(o.diagnostico||'-').replace(/\n/g,'<br>')}</p>
-      <h3>SERVIÇO EXECUTADO</h3><p>${esc(o.executado||'-').replace(/\n/g,'<br>')}</p>
-      <h3>EXECUTOR DO SERVIÇO</h3>
-      <p><b>Nome:</b> ${esc(o.executorNome||'-')}<br>
-      <b>Vínculo:</b> ${vinculo}<br>
-      <b>Telefone:</b> ${esc(o.executorTelefone||'-')}<br>
-      <b>CPF:</b> ${esc(o.executorCpf||'-')}</p>
-      ${pdfsHtml}
-      <div class="os-print-assinaturas">
-        <div>_______________________________<br>Executor do Serviço</div>
-        <div>_______________________________<br>Responsável Interno</div>
-      </div>
-      <div class="os-print-rodape">Documento de controle interno — sem valor oficial, fiscal ou contratual.</div>
-    </div>
-  `;
-  window.print();
-}
-document.getElementById('btnImprimirOS').onclick = ()=>{ if(editingOSId) imprimirOS(editingOSId); };
-
-
-function runAutoArchive(){
-  const now = Date.now();
-  let changed = false;
-  notes.forEach(n=>{
-    if(n.coluna === 'feito' && n.statusModificadoEm && !n.arquivada){
-      if(now - n.statusModificadoEm > CONFIG.arquivarNotasDias * 86400000){
-        n.arquivada = true;
-        changed = true;
-      }
-    }
-  });
-  if(changed) saveNotes();
-}
-
 function formatDateTimeBR(ts){
   if(!ts) return '';
   const d = new Date(ts);
@@ -2833,11 +2009,6 @@ function formatDateTimeBR(ts){
   return `${dd}/${mm} ${hh}:${mi}`;
 }
 
-function findBrokenLinks(){
-  const brokenNotes = notes.filter(n=> n.local && !findLocalById(n.local.tipo, n.local.id));
-  const brokenSv = agendaServicos.getAllEvents().filter(e=> e.localRef && !findLocalById(e.localRef.tipo, e.localRef.id));
-  return { brokenNotes, brokenSv };
-}
 function openInvoiceAlerts(){
   if(!computeInvoiceAlerts().length){ toast('Nenhuma fatura vencendo no período configurado'); return; }
   checkFaturaAlertas(true);
@@ -2846,56 +2017,26 @@ function openInvoiceAlerts(){
 function renderVisaoGeral(){
   const box = document.getElementById('view_geral');
   const totalAg = data.length, totalRv = locRodoviarias.getData().length, totalGr = locGaragens.getData().length;
-  const totalSis = sistemas.length, totalRede = redeRefs.length;
-  const notasAtivas = notes.filter(n=>!n.arquivada);
-  const porColuna = { fila:0, fazendo:0, feito:0 };
-  notasAtivas.forEach(n=> porColuna[n.coluna] = (porColuna[n.coluna]||0)+1);
-  const notasArquivadas = notes.filter(n=>n.arquivada).length;
-  const compromissosFuturosSv = agendaServicos.getAllEvents().filter(e=>!e.concluida && e.data >= todayISO()).length;
-  const compromissosFuturosPs = agendaPessoal.getAllEvents().filter(e=>!e.concluida && e.data >= todayISO()).length;
   const faturasVencendo = computeInvoiceAlerts().length;
-  const osAbertas = ordensServico.filter(o=> o.status==='Aberta' || o.status==='Em Andamento').length;
-
-  const { brokenNotes, brokenSv } = findBrokenLinks();
-  const totalQuebrados = brokenNotes.length + brokenSv.length;
 
   box.innerHTML = `
     <div class="vg-brand"><img id="vgLogo" alt="SIGp"><h2>Dashboard</h2></div>
     <div class="task-add-row" style="margin:0 0 14px">
-      <button type="button" class="ghost small" id="vgFiltroPendencias"${abaVisivel('notas') ? '' : ' hidden'}>Pendências</button>
       <button type="button" class="ghost small" id="vgFiltroFaturas">Vencimentos</button>
-      <button type="button" class="ghost small" id="vgFiltroCompromissos"${abaVisivel('agenda-servicos') ? '' : ' hidden'}>Compromissos próximos</button>
     </div>
     <div class="vg-paineis">
       ${painelIndicadores('Cadastro', [
         linhaIndicador('Agências', totalAg, false, 'agencias'),
         linhaIndicador('Rodoviárias', totalRv, false, 'rv'),
         linhaIndicador('Garagens', totalGr, false, 'gr'),
-        linhaIndicador('Sistemas de TI', totalSis, false, 'sys'),
-        linhaIndicador('Referência de rede', totalRede, false, 'sys'),
       ])}
-      ${painelIndicadores('Trabalho', [
-        linhaIndicador('Ordens de serviço em aberto', osAbertas, osAbertas>0, 'os'),
-        linhaIndicador('Notas na fila', porColuna.fila||0, false, 'notas'),
-        linhaIndicador('Notas em andamento', porColuna.fazendo||0, false, 'notas'),
-        linhaIndicador('Notas concluídas', porColuna.feito||0, false, 'notas'),
-        linhaIndicador('Notas arquivadas', notasArquivadas, false, 'notas'),
-      ])}
-      ${painelIndicadores(abaVisivel('agenda-servicos') || abaVisivel('agenda-pessoal') ? 'Agenda e vencimentos' : 'Vencimentos', [
+      ${painelIndicadores('Vencimentos', [
         linhaIndicador(`Faturas vencendo (${CONFIG.alertaFaturaDias} dias)`, faturasVencendo, faturasVencendo>0, 'faturas'),
-        linhaIndicador('Compromissos de serviço', compromissosFuturosSv, false, 'agenda-servicos'),
-        linhaIndicador('Compromissos pessoais', compromissosFuturosPs, false, 'agenda-pessoal'),
       ])}
-    </div>
-    <div${abaVisivel('notas') || abaVisivel('agenda-servicos') ? '' : ' hidden'}>
-    <div class="section-divider" style="margin-top:8px">Vínculos quebrados <span class="hint">notas ou compromissos apontando pra um local excluído</span></div>
-    <div id="brokenLinksList">${totalQuebrados===0 ? '<div class="dash-empty">Nenhum vínculo quebrado encontrado 🎉</div>' : ''}</div>
     </div>
   `;
 
-  document.getElementById('vgFiltroPendencias').onclick = ()=> switchTab('notas');
   document.getElementById('vgFiltroFaturas').onclick = openInvoiceAlerts;
-  document.getElementById('vgFiltroCompromissos').onclick = ()=> switchTab('agenda-servicos');
 
   box.querySelectorAll('[data-target]').forEach(card=>{
     card.onclick = ()=> card.dataset.target === 'faturas' ? openInvoiceAlerts() : switchTab(card.dataset.target);
@@ -2910,30 +2051,6 @@ function renderVisaoGeral(){
 
   const headerLogo = document.querySelector('.brand img');
   if(headerLogo) document.getElementById('vgLogo').src = headerLogo.src;
-
-  if(totalQuebrados>0){
-    const listEl = document.getElementById('brokenLinksList');
-    brokenNotes.forEach(n=>{
-      const row = document.createElement('div');
-      row.className = 'dash-row';
-      row.innerHTML = `<span>📝 ${esc((n.texto||'(nota vazia)').slice(0,50))} <span class="r-tag">(${TIPO_LOCAL_LABEL[n.local.tipo]||n.local.tipo} removida)</span></span>`;
-      const btn = document.createElement('button');
-      btn.className = 'ghost small'; btn.textContent = 'Desvincular';
-      btn.onclick = ()=>{ n.local = null; saveNotes(); renderVisaoGeral(); toast('Desvinculado'); };
-      row.appendChild(btn);
-      listEl.appendChild(row);
-    });
-    brokenSv.forEach(e=>{
-      const row = document.createElement('div');
-      row.className = 'dash-row';
-      row.innerHTML = `<span>📅 ${esc(e.titulo||'(sem título)')} <span class="r-tag">(${TIPO_LOCAL_LABEL[e.localRef.tipo]||e.localRef.tipo} removida)</span></span>`;
-      const btn = document.createElement('button');
-      btn.className = 'ghost small'; btn.textContent = 'Desvincular';
-      btn.onclick = ()=>{ e.localRef = null; agendaServicos.save(); renderVisaoGeral(); toast('Desvinculado'); };
-      row.appendChild(btn);
-      listEl.appendChild(row);
-    });
-  }
 }
 // Aba que a pessoa pode abrir (perfil e módulos da instalação): o Dashboard só mostra o que leva a uma aba existente.
 function abaVisivel(view){
@@ -2973,25 +2090,7 @@ function findDuplicates(){
   });
   const locaisDup = Object.values(grupos).filter(g=>g.length>1);
 
-  const gruposSis = {};
-  sistemas.forEach(s=>{
-    const key = normalizeName(s.nome);
-    if(!key) return;
-    gruposSis[key] = gruposSis[key] || [];
-    gruposSis[key].push(s);
-  });
-  const sisDup = Object.values(gruposSis).filter(g=>g.length>1);
-
-  const gruposNet = {};
-  redeRefs.forEach(r=>{
-    const key = normalizeName(r.rede);
-    if(!key) return;
-    gruposNet[key] = gruposNet[key] || [];
-    gruposNet[key].push(r);
-  });
-  const netDup = Object.values(gruposNet).filter(g=>g.length>1);
-
-  return { locaisDup, sisDup, netDup };
+  return { locaisDup };
 }
 
 function abrirDuplicataLocal(tipo, id){
@@ -3013,26 +2112,8 @@ function excluirDuplicataLocal(tipo, id){
   renderConfigTab();
   toast('Registro excluído');
 }
-function excluirDuplicataSistema(id){
-  if(!confirm('Excluir este sistema? Essa ação não pode ser desfeita.')) return;
-  const idx = sistemas.findIndex(x=>x.id===id);
-  if(idx>-1){ sistemas.splice(idx,1); saveSistemas(); renderSistemas(); }
-  renderConfigTab();
-  toast('Registro excluído');
-}
-function excluirDuplicataRede(id){
-  if(!confirm('Excluir esta referência de rede? Essa ação não pode ser desfeita.')) return;
-  const idx = redeRefs.findIndex(x=>x.id===id);
-  if(idx>-1){ redeRefs.splice(idx,1); saveRedeRefs(); renderRedeRefs(); }
-  renderConfigTab();
-  toast('Registro excluído');
-}
-
 function toastResultadoImportacao(qtdImportados, tipoDataset){
-  const { locaisDup, sisDup, netDup } = findDuplicates();
-  const duplicatas = tipoDataset==='local' ? locaisDup.length
-    : tipoDataset==='sistema' ? sisDup.length
-    : netDup.length;
+  const duplicatas = findDuplicates().locaisDup.length;
   if(duplicatas > 0){
     toast(`${qtdImportados} registro(s) importado(s). ${duplicatas} possível(is) duplicata(s) — revise em Configurações → Duplicados.`, 5000);
   }else{
@@ -3051,18 +2132,6 @@ function renderConfigTab(){
         <label>Alerta de fatura vencendo (dias de antecedência)</label>
         <input class="f mono-in" type="number" min="1" max="60" id="cfg_alertaFaturaDias">
       </div>
-      <div>
-        <label>Arquivar notas concluídas após (dias)</label>
-        <input class="f mono-in" type="number" min="1" max="90" id="cfg_arquivarNotasDias">
-      </div>
-      <div>
-        <label>Lembrar de exportar backup após (dias)</label>
-        <input class="f mono-in" type="number" min="1" max="90" id="cfg_backupLembreteDias">
-      </div>
-      <div>
-        <label>Pasta de fotos (referência exibida no sistema)</label>
-        <input class="f mono-in" type="text" id="cfg_fotosPathHint">
-      </div>
       <div class="full">
         <label>Caminho do winbox64.exe (usado pra gerar os arquivos de integração abaixo)</label>
         <input class="f mono-in" type="text" id="cfg_winboxPath">
@@ -3071,33 +2140,6 @@ function renderConfigTab(){
     <div class="task-add-row" style="margin-bottom:6px">
       <button class="primary small" id="btnSalvarConfig">Salvar preferências</button>
       <button class="ghost small" id="btnRestaurarConfig">Restaurar padrões</button>
-    </div>
-
-    <div class="section-divider">Dados da Empresa Prestadora <span class="hint">aparecem no PDF das Ordens de Serviço</span></div>
-    <div class="field-grid" style="margin-bottom:8px">
-      <div class="full">
-        <label>Razão Social</label>
-        <input class="f" type="text" id="os_emp_razaoSocial">
-      </div>
-      <div>
-        <label>CNPJ</label>
-        <input class="f" type="text" id="os_emp_cnpj">
-      </div>
-      <div>
-        <label>Telefone</label>
-        <input class="f" type="text" id="os_emp_telefone">
-      </div>
-      <div class="full">
-        <label>Endereço</label>
-        <input class="f" type="text" id="os_emp_endereco">
-      </div>
-      <div class="full">
-        <label>E-mail</label>
-        <input class="f" type="text" id="os_emp_email">
-      </div>
-    </div>
-    <div class="task-add-row" style="margin-bottom:6px">
-      <button class="primary small" id="btnSalvarEmpresaOS">Salvar dados da empresa</button>
     </div>
 
     <div class="section-divider">Marcadores e grupos <span class="hint">marcadores postos à mão em cada local · grupos automáticos pelo cadastro (provedor, cidade, tipo…)</span></div>
@@ -3283,6 +2325,12 @@ function renderConfigTab(){
     </div>
     <div id="configLogList" class="archive-list" style="display:flex"></div>
 
+    <div class="section-divider">Exportar / importar dados</div>
+    <div class="task-add-row" style="margin-bottom:8px">
+      <button class="ghost small" id="btnExportTudo">Exportar dados</button>
+      <button class="ghost small" id="btnImportTudo">Importar dados</button>
+      <input type="file" id="importTudoFile" accept=".json" style="display:none">
+    </div>
     <div class="section-divider">Versões de backup</div>
     <div id="configBackupHistory" class="archive-list" style="display:flex"></div>
   `;
@@ -3293,16 +2341,10 @@ function renderConfigTab(){
   if(headerLogo) document.getElementById('cfgLogo').src = headerLogo.src;
 
   document.getElementById('cfg_alertaFaturaDias').value = CONFIG.alertaFaturaDias;
-  document.getElementById('cfg_arquivarNotasDias').value = CONFIG.arquivarNotasDias;
-  document.getElementById('cfg_backupLembreteDias').value = CONFIG.backupLembreteDias;
-  document.getElementById('cfg_fotosPathHint').value = CONFIG.fotosPathHint;
   document.getElementById('cfg_winboxPath').value = CONFIG.winboxPath;
 
   document.getElementById('btnSalvarConfig').onclick = ()=>{
     CONFIG.alertaFaturaDias = parseInt(document.getElementById('cfg_alertaFaturaDias').value,10) || CONFIG_DEFAULTS.alertaFaturaDias;
-    CONFIG.arquivarNotasDias = parseInt(document.getElementById('cfg_arquivarNotasDias').value,10) || CONFIG_DEFAULTS.arquivarNotasDias;
-    CONFIG.backupLembreteDias = parseInt(document.getElementById('cfg_backupLembreteDias').value,10) || CONFIG_DEFAULTS.backupLembreteDias;
-    CONFIG.fotosPathHint = document.getElementById('cfg_fotosPathHint').value.trim() || CONFIG_DEFAULTS.fotosPathHint;
     CONFIG.winboxPath = document.getElementById('cfg_winboxPath').value.trim() || CONFIG_DEFAULTS.winboxPath;
     saveConfig();
     logActivity('Configurações alteradas', '');
@@ -3314,23 +2356,6 @@ function renderConfigTab(){
     saveConfig();
     renderConfigTab();
     toast('Preferências restauradas');
-  };
-
-  const empresaOS = getEmpresaOS();
-  document.getElementById('os_emp_razaoSocial').value = empresaOS.razaoSocial;
-  document.getElementById('os_emp_cnpj').value = empresaOS.cnpj;
-  document.getElementById('os_emp_telefone').value = empresaOS.telefone;
-  document.getElementById('os_emp_endereco').value = empresaOS.endereco;
-  document.getElementById('os_emp_email').value = empresaOS.email;
-  document.getElementById('btnSalvarEmpresaOS').onclick = ()=>{
-    salvarEmpresaOS({
-      razaoSocial: document.getElementById('os_emp_razaoSocial').value.trim(),
-      cnpj: document.getElementById('os_emp_cnpj').value.trim(),
-      telefone: document.getElementById('os_emp_telefone').value.trim(),
-      endereco: document.getElementById('os_emp_endereco').value.trim(),
-      email: document.getElementById('os_emp_email').value.trim(),
-    });
-    toast('Dados da empresa salvos');
   };
 
   const whCfg = getWebhookConfig();
@@ -3638,9 +2663,9 @@ function renderConfigTab(){
     toast('Arquivos gerados — salve os dois na mesma pasta do winbox64.exe');
   };
 
-  const { locaisDup, sisDup, netDup } = findDuplicates();
+  const { locaisDup } = findDuplicates();
   const dupBox = document.getElementById('configDuplicadosList');
-  const totalDup = locaisDup.length + sisDup.length + netDup.length;
+  const totalDup = locaisDup.length;
   if(!totalDup){
     dupBox.innerHTML = '<div class="dash-empty">Nenhum nome duplicado encontrado 🎉</div>';
   }else{
@@ -3676,35 +2701,6 @@ function renderConfigTab(){
       });
     });
 
-    sisDup.forEach(grupo=>{
-      montarGrupo('🖥', `"${esc(grupo[0].nome)}" aparece ${grupo.length}x em Sistemas de TI`, grupo, item=>{
-        const span = document.createElement('span');
-        span.textContent = item.urlIp || 'sem URL/IP informado';
-        const acoes = document.createElement('span');
-        acoes.className = 'dup-item-acoes';
-        acoes.innerHTML = `<button type="button" class="ghost small" data-acao="abrir">Abrir</button><button type="button" class="ghost small" data-acao="excluir">Excluir</button>`;
-        acoes.querySelector('[data-acao="abrir"]').onclick = ()=> openSistemaModal(item.id);
-        acoes.querySelector('[data-acao="excluir"]').onclick = ()=> excluirDuplicataSistema(item.id);
-        const frag = document.createDocumentFragment();
-        frag.append(span, acoes);
-        return frag;
-      });
-    });
-
-    netDup.forEach(grupo=>{
-      montarGrupo('🌐', `"${esc(grupo[0].rede)}" aparece ${grupo.length}x em Referência de Rede`, grupo, item=>{
-        const span = document.createElement('span');
-        span.textContent = item.descricao || 'sem descrição';
-        const acoes = document.createElement('span');
-        acoes.className = 'dup-item-acoes';
-        acoes.innerHTML = `<button type="button" class="ghost small" data-acao="abrir">Abrir</button><button type="button" class="ghost small" data-acao="excluir">Excluir</button>`;
-        acoes.querySelector('[data-acao="abrir"]').onclick = ()=> openRedeRefModal(item.id);
-        acoes.querySelector('[data-acao="excluir"]').onclick = ()=> excluirDuplicataRede(item.id);
-        const frag = document.createDocumentFragment();
-        frag.append(span, acoes);
-        return frag;
-      });
-    });
   }
 
   const logBox = document.getElementById('configLogList');
@@ -3738,6 +2734,7 @@ function renderConfigTab(){
     }).join('');
   }
   // Páginas com menu lateral (frontend/modules/config-layout.js): só reorganiza os mesmos elementos.
+  ligarBackupUnificado();
   window.SIGP_CONFIG_LAYOUT?.montar(box);
 }
 
@@ -3750,1115 +2747,10 @@ function downloadTextFile(filename, content){
   URL.revokeObjectURL(url);
 }
 
-function renderDashboardHoje(){
-  const box = document.getElementById('dashHoje');
-  const hojeEventos = [
-    ...agendaServicos.getPendingToday().map(e=>({...e, origem:'Serviço'})),
-    ...agendaPessoal.getPendingToday().map(e=>({...e, origem:'Pessoal'}))
-  ].sort((a,b)=> (a.hora||'99:99').localeCompare(b.hora||'99:99'));
-
-  const todasLocais = [
-    ...data.map(r=>({...r, tipo:'ag'})),
-    ...locRodoviarias.getData().map(r=>({...r, tipo:'rv'})),
-    ...locGaragens.getData().map(r=>({...r, tipo:'gr'}))
-  ].filter(r=>r.vencimentoFatura).map(r=>({...r, dias: diasAte(r.vencimentoFatura)}))
-   .filter(r=> r.dias <= CONFIG.alertaFaturaDias)
-   .sort((a,b)=> a.dias - b.dias);
-
-  box.innerHTML = `
-    <div class="dash-card">
-      <h3>Compromissos de hoje</h3>
-      ${hojeEventos.length ? hojeEventos.map(e=>`
-        <div class="dash-row"><span>${esc(e.titulo||'(sem título)')}</span><span class="r-tag">${esc(e.hora||'')} ${esc(e.origem)}</span></div>
-      `).join('') : '<div class="dash-empty">Nenhum compromisso pendente para hoje.</div>'}
-    </div>
-    <div class="dash-card">
-      <h3>Faturas vencendo (${CONFIG.alertaFaturaDias} dias)</h3>
-      ${todasLocais.length ? todasLocais.map(r=>`
-        <div class="dash-row"><span>${esc(r.nome)} <span class="r-tag">(${TIPO_LOCAL_LABEL[r.tipo]})</span></span>
-        <span class="r-tag" style="color:${r.dias<0?'var(--danger)':r.dias<=5?'var(--warn)':'var(--text-dim)'}">${r.dias<0?'atrasada':'em '+r.dias+'d'}</span></div>
-      `).join('') : `<div class="dash-empty">Nenhuma fatura vencendo nos próximos ${CONFIG.alertaFaturaDias} dias.</div>`}
-    </div>
-  `;
-}
-
-function renderNotes(){
-  runAutoArchive();
-  ['fila','fazendo','feito'].forEach(col=>{
-    const body = document.querySelector(`.board-col-body[data-col="${col}"]`);
-    body.innerHTML = '';
-    const items = notes.filter(n=>n.coluna===col && !n.arquivada);
-    document.getElementById('cnt_'+col).textContent = items.length;
-    items.forEach(n=>{
-      const card = document.createElement('div');
-      card.className = 'note-card';
-      card.draggable = true;
-      card.dataset.id = n.id;
-      card.style.setProperty('--note-color', n.cor);
-
-      const ta = document.createElement('textarea');
-      ta.value = n.texto;
-      ta.placeholder = 'Escreva a demanda…';
-      ta.addEventListener('mousedown', e=> e.stopPropagation());
-      ta.addEventListener('input', ()=>{
-        n.texto = ta.value;
-        n.modificadoEm = Date.now();
-        saveNotes();
-      });
-
-      const observacao = document.createElement('textarea');
-      observacao.className = 'note-observacao';
-      observacao.value = n.observacao || '';
-      observacao.placeholder = 'Observação…';
-      observacao.addEventListener('mousedown', e=> e.stopPropagation());
-      observacao.addEventListener('input', ()=>{
-        n.observacao = observacao.value;
-        n.modificadoEm = Date.now();
-        saveNotes();
-      });
-
-      const meta = document.createElement('div');
-      meta.className = 'note-meta';
-      meta.textContent = `Criada ${formatDateTimeBR(n.criadoEm)} · atualizada ${formatDateTimeBR(n.modificadoEm)}`;
-
-      const localRow = document.createElement('div');
-      localRow.className = 'note-local';
-      if(n.local){
-        const loc = findLocalById(n.local.tipo, n.local.id);
-        const chip = document.createElement('span');
-        chip.className = 'note-local-chip';
-        chip.textContent = `📍 ${TIPO_LOCAL_LABEL[n.local.tipo]}: ${loc ? loc.nome : '(removido)'}`;
-        const unlink = document.createElement('button');
-        unlink.type = 'button'; unlink.className = 'note-local-x'; unlink.textContent = '✕'; unlink.title = 'Desvincular';
-        unlink.onclick = ()=>{ n.local = null; saveNotes(); renderNotes(); };
-        chip.appendChild(unlink);
-        localRow.appendChild(chip);
-      }else{
-        const sel = document.createElement('select');
-        sel.className = 'note-local-select';
-        const optDefault = document.createElement('option');
-        optDefault.value = ''; optDefault.textContent = '+ vincular local';
-        sel.appendChild(optDefault);
-        getAllLocationOptions().forEach(grupo=>{
-          const optgroup = document.createElement('optgroup');
-          optgroup.label = grupo.label;
-          grupo.items.forEach(it=>{
-            const opt = document.createElement('option');
-            opt.value = grupo.tipo + ':' + it.id;
-            opt.textContent = it.nome;
-            optgroup.appendChild(opt);
-          });
-          sel.appendChild(optgroup);
-        });
-        sel.onclick = e=> e.stopPropagation();
-        sel.onchange = ()=>{
-          const [tipo,id] = sel.value.split(':');
-          if(tipo && id){ n.local = { tipo, id }; saveNotes(); renderNotes(); }
-        };
-        localRow.appendChild(sel);
-      }
-
-      const fotos = document.createElement('div');
-      fotos.className = 'note-fotos';
-      (n.fotos||[]).forEach(f=>{
-        if(f.tipo === 'pdf'){
-          const pdf = document.createElement('button');
-          pdf.type = 'button';
-          pdf.className = 'note-pdf';
-          pdf.title = 'Abrir relatório PDF';
-          pdf.textContent = '📄 ' + (f.nomeArquivo || f.titulo || 'Relatório PDF');
-          pdf.onclick = (e)=>{ e.stopPropagation(); openPdfAttachment(f); };
-          fotos.appendChild(pdf);
-          return;
-        }
-        if(f.tipo === 'arquivo'){
-          const info = iconeEDescricaoArquivo(f.nomeArquivo);
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'note-file';
-          btn.title = f.salvaEmDisco ? `Baixar ${info.label} (também salvo em ${CONFIG.fotosPathHint}\\${f.pasta})` : `Baixar ${info.label}`;
-          btn.textContent = `${info.icone} ${f.nomeArquivo || f.titulo || info.label}`;
-          btn.onclick = (e)=>{ e.stopPropagation(); baixarAnexoGenerico(f); };
-          fotos.appendChild(btn);
-          return;
-        }
-        const thumb = document.createElement('img');
-        thumb.src = f.thumb;
-        thumb.className = 'note-foto-thumb';
-        thumb.title = f.titulo + (f.salvaEmDisco ? `  (salva em ${CONFIG.fotosPathHint}\\${f.pasta})` : '  (salva apenas no sistema)');
-        thumb.onclick = (e)=>{ e.stopPropagation(); openLightbox(f); };
-        fotos.appendChild(thumb);
-      });
-      const addFotoBtn = document.createElement('button');
-      addFotoBtn.type = 'button'; addFotoBtn.className = 'note-foto-add'; addFotoBtn.title = 'Anexar foto, PDF, documento ou backup';
-      addFotoBtn.textContent = '📎';
-      addFotoBtn.onclick = (e)=>{ e.stopPropagation(); openPhotoModal(n.id); };
-      fotos.appendChild(addFotoBtn);
-
-      const tarefasRow = document.createElement('div');
-      tarefasRow.className = 'note-tarefas-row';
-      const totalSub = (n.subtarefas||[]).length;
-      const doneSub = (n.subtarefas||[]).filter(s=>s.concluida).length;
-      const tarefasBtn = document.createElement('button');
-      tarefasBtn.type = 'button';
-      tarefasBtn.className = 'note-tarefas-btn';
-      tarefasBtn.textContent = totalSub ? `🗂 ${doneSub}/${totalSub} sub-tarefas` : '🗂 + sub-tarefas';
-      tarefasBtn.onclick = (e)=>{ e.stopPropagation(); openTarefasModal(n.id); };
-      tarefasRow.appendChild(tarefasBtn);
-
-      const osRow = document.createElement('div');
-      osRow.className = 'note-os-row';
-      const osVinculada = n.ordemServicoId ? ordensServico.find(o=>o.id===n.ordemServicoId) : null;
-      if(n.ordemServicoId && !osVinculada){
-        // referência ficou órfã (OS foi excluída) — limpa o vínculo
-        n.ordemServicoId = null;
-        saveNotes();
-      }
-      if(osVinculada){
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'note-os-chip';
-        const span = document.createElement('span');
-        span.textContent = `🧾 ${osVinculada.protocolo} · ${osVinculada.status}`;
-        const unlink = document.createElement('button');
-        unlink.type = 'button'; unlink.className = 'os-unlink'; unlink.textContent = '✕';
-        unlink.title = 'Desvincular (não exclui a OS)';
-        unlink.onclick = (e)=>{ e.stopPropagation(); n.ordemServicoId = null; saveNotes(); renderNotes(); };
-        chip.appendChild(span); chip.appendChild(unlink);
-        chip.onclick = (e)=>{ e.stopPropagation(); openOSModal(osVinculada.id); };
-        osRow.appendChild(chip);
-      }else{
-        const addOS = document.createElement('button');
-        addOS.type = 'button'; addOS.className = 'note-os-add';
-        addOS.textContent = '🧾 + Ordem de Serviço';
-        addOS.title = 'Criar uma Ordem de Serviço vinculada a esta nota';
-        addOS.onclick = (e)=>{
-          e.stopPropagation();
-          const prefill = { noteId: n.id, descricaoSolicitado: n.texto || '' };
-          if(n.local){
-            const loc = findLocalById(n.local.tipo, n.local.id);
-            if(loc){
-              prefill.tipoLocal = TIPO_LOCAL_LABEL[n.local.tipo] || '';
-              prefill.empresaUnidade = loc.nome || '';
-              prefill.cidade = loc.cidade || '';
-              prefill.endereco = [loc.endereco, loc.numero].filter(Boolean).join(', ');
-            }
-          }
-          openOSModal(null, prefill);
-        };
-        osRow.appendChild(addOS);
-      }
-
-      const foot = document.createElement('div');
-      foot.className = 'note-foot';
-      const sw = document.createElement('div');
-      sw.className = 'note-swatches';
-      NOTE_COLORS.forEach(c=>{
-        const dot = document.createElement('button');
-        dot.className = 'note-swatch' + (n.cor===c ? ' active' : '');
-        dot.style.background = c;
-        dot.style.color = c;
-        dot.title = 'Marcar com esta cor';
-        dot.onclick = ()=>{ n.cor = c; saveNotes(); renderNotes(); };
-        sw.appendChild(dot);
-      });
-      const rightWrap = document.createElement('div');
-      rightWrap.style.display = 'flex'; rightWrap.style.gap = '4px';
-      if(n.coluna !== 'feito'){
-        const finalizar = document.createElement('button');
-        finalizar.className = 'note-finalizar';
-        finalizar.title = 'Finalizar (mover para Feito)';
-        finalizar.textContent = '✓ Finalizar';
-        finalizar.onclick = ()=>{
-          n.coluna = 'feito';
-          n.statusModificadoEm = Date.now();
-          saveNotes();
-          renderNotes();
-        };
-        rightWrap.appendChild(finalizar);
-      }
-      const del = document.createElement('button');
-      del.className = 'note-del';
-      del.textContent = '✕';
-      del.title = 'Excluir nota';
-      del.onclick = ()=>{
-        notes = notes.filter(x=>x.id!==n.id);
-        saveNotes();
-        renderNotes();
-      };
-      rightWrap.appendChild(del);
-      foot.append(sw, rightWrap);
-
-      card.append(ta, observacao, fotos, tarefasRow, osRow, localRow, meta, foot);
-
-      card.addEventListener('dragstart', ()=>{ card.classList.add('dragging'); });
-      card.addEventListener('dragend', ()=>{
-        card.classList.remove('dragging');
-        syncNotesFromDOM();
-      });
-
-      body.appendChild(card);
-    });
-  });
-  renderArchiveBar();
-}
-
-function renderArchiveBar(){
-  const archived = notes.filter(n=>n.arquivada);
-  const bar = document.getElementById('archiveBar');
-  const list = document.getElementById('archiveList');
-  document.getElementById('archiveCount').textContent = archived.length;
-  bar.style.display = archived.length ? 'block' : 'none';
-  list.innerHTML = '';
-  archived.forEach(n=>{
-    const row = document.createElement('div');
-    row.className = 'archive-row';
-    const span = document.createElement('span');
-    span.textContent = n.texto || '(nota vazia)';
-    const actions = document.createElement('div');
-    actions.className = 'archive-row-actions';
-    const restore = document.createElement('button');
-    restore.className = 'ghost small'; restore.textContent = 'Restaurar';
-    restore.onclick = ()=>{ n.arquivada = false; saveNotes(); renderNotes(); };
-    const del = document.createElement('button');
-    del.className = 'ghost small'; del.textContent = 'Excluir';
-    del.onclick = ()=>{
-      if(confirm('Excluir esta nota arquivada definitivamente?')){
-        notes = notes.filter(x=>x.id!==n.id);
-        saveNotes(); renderNotes();
-      }
-    };
-    actions.append(restore, del);
-    row.append(span, actions);
-    list.appendChild(row);
-  });
-}
-document.getElementById('archiveToggle').onclick = ()=>{
-  const list = document.getElementById('archiveList');
-  list.style.display = list.style.display === 'flex' ? 'none' : 'flex';
-};
-
-// ---- sub-tarefas / passos / tickets ----
-const PRIORITY_COLORS = { verde:'#6fae76', amarelo:'#e0c34e', vermelho:'#c1614f' };
-let tarefasNoteId = null;
-let ticketFormOpenFor = null; // id do pai (sub-tarefa ou passo) com o form de ticket aberto
-
-function openTarefasModal(noteId){
-  tarefasNoteId = noteId;
-  ticketFormOpenFor = null;
-  const n = notes.find(x=>x.id===noteId);
-  document.getElementById('tarefasNotaPreview').textContent = (n.texto || '(nota sem título)').slice(0,90);
-  renderTarefasTree();
-  document.getElementById('overlayTarefas').classList.add('open');
-}
-document.getElementById('btnFecharTarefas').onclick = ()=>{
-  document.getElementById('overlayTarefas').classList.remove('open');
-  tarefasNoteId = null;
-  renderNotes(); // atualiza o contador no card
-};
-
-function currentNote(){ return notes.find(x=>x.id===tarefasNoteId); }
-
-function priorityDots(item){
-  const wrap = document.createElement('div');
-  wrap.className = 'task-dots';
-  Object.entries(PRIORITY_COLORS).forEach(([key,color])=>{
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'task-dot' + (item.prioridade===key ? ' active' : '');
-    dot.style.background = color;
-    dot.style.color = color;
-    dot.title = key.charAt(0).toUpperCase()+key.slice(1);
-    dot.onclick = ()=>{
-      item.prioridade = (item.prioridade===key) ? null : key;
-      saveNotes();
-      renderTarefasTree();
-    };
-    wrap.appendChild(dot);
-  });
-  return wrap;
-}
-
-function buildTicketNode(ticket, listArr){
-  const card = document.createElement('div');
-  card.className = 'task-ticket' + (ticket.concluido ? ' done' : '');
-  const chk = document.createElement('input');
-  chk.type = 'checkbox'; chk.checked = !!ticket.concluido;
-  chk.onclick = ()=>{ ticket.concluido = !ticket.concluido; saveNotes(); renderTarefasTree(); };
-
-  const info = document.createElement('div');
-  info.className = 't-info';
-  const assunto = document.createElement('div');
-  assunto.className = 't-assunto';
-  assunto.textContent = '🎫 ' + (ticket.assunto || '(sem assunto)');
-  const meta = document.createElement('div');
-  meta.className = 't-meta';
-  meta.textContent = [ticket.telefone, ticket.numeroChamado ? 'chamado #'+ticket.numeroChamado : null].filter(Boolean).join(' · ');
-  info.append(assunto, meta);
-
-  const del = document.createElement('button');
-  del.className = 'task-del'; del.textContent = '✕'; del.title = 'Excluir ticket';
-  del.onclick = ()=>{
-    const idx = listArr.indexOf(ticket);
-    if(idx>-1) listArr.splice(idx,1);
-    saveNotes(); renderTarefasTree();
-  };
-  card.append(chk, info, del);
-  return card;
-}
-
-function buildTicketForm(parent, listArr){
-  const form = document.createElement('div');
-  form.className = 'ticket-form';
-  const tel = document.createElement('input'); tel.placeholder = 'Telefone do prestador (obrigatório)';
-  const chamado = document.createElement('input'); chamado.placeholder = 'Número do chamado (opcional)';
-  const assunto = document.createElement('input'); assunto.placeholder = 'Assunto (obrigatório)';
-  const actions = document.createElement('div'); actions.className = 'tf-actions';
-  const cancel = document.createElement('button'); cancel.type='button'; cancel.className='ghost small'; cancel.textContent='Cancelar';
-  cancel.onclick = ()=>{ ticketFormOpenFor = null; renderTarefasTree(); };
-  const confirm = document.createElement('button'); confirm.type='button'; confirm.className='primary small'; confirm.textContent='Adicionar ticket';
-  confirm.onclick = ()=>{
-    if(!tel.value.trim() || !assunto.value.trim()){ toast('Telefone e assunto são obrigatórios'); return; }
-    listArr.push({ id: uid(), telefone: tel.value.trim(), numeroChamado: chamado.value.trim(), assunto: assunto.value.trim(), concluido:false, criadoEm: Date.now() });
-    ticketFormOpenFor = null;
-    saveNotes(); renderTarefasTree();
-  };
-  actions.append(cancel, confirm);
-  form.append(tel, chamado, assunto, actions);
-  return form;
-}
-
-function buildPassoNode(passo, passosArr, subtarefa){
-  const box = document.createElement('div');
-  box.className = 'task-passo' + (passo.concluida ? ' done' : '');
-
-  const row = document.createElement('div');
-  row.className = 'task-row';
-  const chk = document.createElement('input');
-  chk.type = 'checkbox'; chk.checked = !!passo.concluida;
-  chk.onclick = ()=>{ passo.concluida = !passo.concluida; saveNotes(); renderTarefasTree(); };
-  const title = document.createElement('input');
-  title.className = 'task-title'; title.value = passo.titulo || ''; title.placeholder = 'Passo…';
-  title.oninput = ()=>{ passo.titulo = title.value; saveNotes(); };
-  const del = document.createElement('button');
-  del.className = 'task-del'; del.textContent = '✕'; del.title = 'Excluir passo';
-  del.onclick = ()=>{
-    const idx = passosArr.indexOf(passo);
-    if(idx>-1) passosArr.splice(idx,1);
-    saveNotes(); renderTarefasTree();
-  };
-  row.append(chk, priorityDots(passo), title, del);
-  box.appendChild(row);
-
-  passo.tickets = passo.tickets || [];
-  if(passo.tickets.length || ticketFormOpenFor===passo.id){
-    const ticketsWrap = document.createElement('div');
-    ticketsWrap.className = 'task-tickets';
-    passo.tickets.forEach(t=> ticketsWrap.appendChild(buildTicketNode(t, passo.tickets)));
-    if(ticketFormOpenFor===passo.id) ticketsWrap.appendChild(buildTicketForm(passo, passo.tickets));
-    box.appendChild(ticketsWrap);
-  }
-
-  const addRow = document.createElement('div');
-  addRow.className = 'task-add-row';
-  const addTicket = document.createElement('button');
-  addTicket.type='button'; addTicket.className='ghost small'; addTicket.textContent='+ ticket';
-  addTicket.onclick = ()=>{ ticketFormOpenFor = passo.id; renderTarefasTree(); };
-  addRow.appendChild(addTicket);
-  box.appendChild(addRow);
-
-  return box;
-}
-
-function buildSubtarefaNode(sub){
-  const box = document.createElement('div');
-  box.className = 'task-sub' + (sub.concluida ? ' done' : '');
-
-  const row = document.createElement('div');
-  row.className = 'task-row';
-  const chk = document.createElement('input');
-  chk.type = 'checkbox'; chk.checked = !!sub.concluida;
-  chk.onclick = ()=>{ sub.concluida = !sub.concluida; saveNotes(); renderTarefasTree(); };
-  const title = document.createElement('input');
-  title.className = 'task-title'; title.value = sub.titulo || ''; title.placeholder = 'Sub-tarefa…';
-  title.oninput = ()=>{ sub.titulo = title.value; saveNotes(); };
-  const del = document.createElement('button');
-  del.className = 'task-del'; del.textContent = '✕'; del.title = 'Excluir sub-tarefa';
-  del.onclick = ()=>{
-    const n = currentNote();
-    const idx = n.subtarefas.indexOf(sub);
-    if(idx>-1) n.subtarefas.splice(idx,1);
-    saveNotes(); renderTarefasTree();
-  };
-  row.append(chk, priorityDots(sub), title, del);
-  box.appendChild(row);
-
-  sub.passos = sub.passos || [];
-  sub.tickets = sub.tickets || [];
-
-  if(sub.passos.length || sub.tickets.length || ticketFormOpenFor===sub.id){
-    const children = document.createElement('div');
-    children.className = 'task-children';
-    sub.passos.forEach(p=> children.appendChild(buildPassoNode(p, sub.passos, sub)));
-    if(sub.tickets.length || ticketFormOpenFor===sub.id){
-      const ticketsWrap = document.createElement('div');
-      ticketsWrap.className = 'task-tickets';
-      sub.tickets.forEach(t=> ticketsWrap.appendChild(buildTicketNode(t, sub.tickets)));
-      if(ticketFormOpenFor===sub.id) ticketsWrap.appendChild(buildTicketForm(sub, sub.tickets));
-      children.appendChild(ticketsWrap);
-    }
-    box.appendChild(children);
-  }
-
-  const addRow = document.createElement('div');
-  addRow.className = 'task-add-row';
-  const addPasso = document.createElement('button');
-  addPasso.type='button'; addPasso.className='ghost small'; addPasso.textContent='+ passo';
-  addPasso.onclick = ()=>{
-    sub.passos.push({ id: uid(), titulo:'', prioridade:null, concluida:false, tickets:[] });
-    saveNotes(); renderTarefasTree();
-  };
-  const addTicket = document.createElement('button');
-  addTicket.type='button'; addTicket.className='ghost small'; addTicket.textContent='+ ticket';
-  addTicket.onclick = ()=>{ ticketFormOpenFor = sub.id; renderTarefasTree(); };
-  addRow.append(addPasso, addTicket);
-  box.appendChild(addRow);
-
-  return box;
-}
-
-function renderTarefasTree(){
-  const n = currentNote();
-  if(!n) return;
-  const root = document.getElementById('tarefasTreeRoot');
-  root.innerHTML = '';
-  n.subtarefas = n.subtarefas || [];
-  if(!n.subtarefas.length){
-    const empty = document.createElement('div');
-    empty.className = 'dash-empty';
-    empty.textContent = 'Nenhuma sub-tarefa ainda. Clique em "+ sub-tarefa" pra começar.';
-    root.appendChild(empty);
-  }else{
-    n.subtarefas.forEach(sub=> root.appendChild(buildSubtarefaNode(sub)));
-  }
-}
-
-document.getElementById('btnAddSubtarefa').onclick = ()=>{
-  const n = currentNote();
-  if(!n) return;
-  n.subtarefas = n.subtarefas || [];
-  n.subtarefas.push({ id: uid(), titulo:'', prioridade:null, concluida:false, passos:[], tickets:[] });
-  saveNotes();
-  renderTarefasTree();
-};
-
-function getDragAfterElement(container, y){
-  const cards = [...container.querySelectorAll('.note-card:not(.dragging)')];
-  return cards.reduce((closest, child)=>{
-    const box = child.getBoundingClientRect();
-    const offset = y - box.top - box.height/2;
-    if(offset < 0 && offset > closest.offset){
-      return {offset, element: child};
-    }
-    return closest;
-  }, {offset:-Infinity, element:null}).element;
-}
-
-function syncNotesFromDOM(){
-  const newOrder = [];
-  document.querySelectorAll('.board-col-body').forEach(body=>{
-    const col = body.dataset.col;
-    body.querySelectorAll('.note-card').forEach(card=>{
-      const n = notes.find(x=>x.id===card.dataset.id);
-      if(n){
-        if(col !== n.coluna){ n.statusModificadoEm = Date.now(); }
-        n.coluna = col;
-        newOrder.push(n);
-      }
-    });
-  });
-  notes = newOrder;
-  saveNotes();
-  ['fila','fazendo','feito'].forEach(col=>{
-    document.getElementById('cnt_'+col).textContent = notes.filter(n=>n.coluna===col && !n.arquivada).length;
-  });
-}
-
-document.querySelectorAll('.board-col-body').forEach(body=>{
-  body.addEventListener('dragover', e=>{
-    e.preventDefault();
-    body.classList.add('dragover');
-    const dragging = document.querySelector('.note-card.dragging');
-    if(!dragging) return;
-    const after = getDragAfterElement(body, e.clientY);
-    if(after == null){ body.appendChild(dragging); }
-    else{ body.insertBefore(dragging, after); }
-  });
-  body.addEventListener('dragleave', ()=> body.classList.remove('dragover'));
-  body.addEventListener('drop', ()=> body.classList.remove('dragover'));
-});
-
-document.querySelectorAll('.board-add').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    const col = btn.dataset.col;
-    const n = { id: uid(), texto:'', coluna: col, cor: NOTE_COLORS[Math.floor(Math.random()*NOTE_COLORS.length)],
-      criadoEm: Date.now(), modificadoEm: Date.now(), statusModificadoEm: Date.now(), arquivada: false, fotos: [], observacao: '' };
-    notes.unshift(n);
-    saveNotes();
-    renderNotes();
-    const body = document.querySelector(`.board-col-body[data-col="${col}"]`);
-    const ta = body.querySelector('.note-card textarea');
-    if(ta) ta.focus();
-  });
-});
-
-// ---- anexos de foto: IndexedDB guarda a permissão da pasta escolhida uma única vez ----
-function idbOpen(){
-  return new Promise((resolve,reject)=>{
-    const req = indexedDB.open('sigp_fs', 1);
-    req.onupgradeneeded = ()=> req.result.createObjectStore('handles');
-    req.onsuccess = ()=> resolve(req.result);
-    req.onerror = ()=> reject(req.error);
-  });
-}
-async function idbGet(key){
-  try{
-    const db = await idbOpen();
-    return await new Promise((resolve,reject)=>{
-      const tx = db.transaction('handles','readonly');
-      const req = tx.objectStore('handles').get(key);
-      req.onsuccess = ()=> resolve(req.result);
-      req.onerror = ()=> reject(req.error);
-    });
-  }catch(e){ return null; }
-}
-async function idbSet(key, val){
-  const db = await idbOpen();
-  return new Promise((resolve,reject)=>{
-    const tx = db.transaction('handles','readwrite');
-    tx.objectStore('handles').put(val, key);
-    tx.oncomplete = ()=> resolve();
-    tx.onerror = ()=> reject(tx.error);
-  });
-}
-
-function sanitizeFolderName(s){
-  return (s||'foto').replace(/[\\/:*?"<>|]/g,'-').trim().slice(0,80) || 'foto';
-}
-
-// Garante a estrutura .../SIGp/dir dentro da pasta que o usuário escolher uma única vez
-// (escolha "Documentos" na janela pra ficar em C:\Users\<você>\Documents\SIGp\dir)
-async function getBaseFolderHandle(){
-  if(!window.showDirectoryPicker) return null;
-  let handle = await idbGet('fotosBase');
-  if(handle){
-    try{
-      let perm = await handle.queryPermission({mode:'readwrite'});
-      if(perm !== 'granted') perm = await handle.requestPermission({mode:'readwrite'});
-      if(perm === 'granted') return handle;
-    }catch(e){ /* segue pra pedir de novo */ }
-  }
-  try{
-    let root = await window.showDirectoryPicker({ mode:'readwrite', startIn:'documents' });
-    root = await root.getDirectoryHandle('SIGp', { create:true });
-    root = await root.getDirectoryHandle('dir', { create:true });
-    await idbSet('fotosBase', root);
-    return root;
-  }catch(e){
-    return null; // usuário cancelou a escolha da pasta
-  }
-}
-
-async function saveFotoToDisk(titulo, file){
-  const base = await getBaseFolderHandle();
-  if(!base) return null;
-  const folderName = sanitizeFolderName(titulo);
-  const folderHandle = await base.getDirectoryHandle(folderName, { create:true });
-  const fileName = sanitizeFolderName(file.name || 'foto.jpg');
-  const fileHandle = await folderHandle.getFileHandle(fileName, { create:true });
-  const writable = await fileHandle.createWritable();
-  await writable.write(file);
-  await writable.close();
-  return { pasta: folderName, arquivo: fileName };
-}
-
-function makeCompressedImage(file, maxW, quality){
-  return new Promise((resolve,reject)=>{
-    const reader = new FileReader();
-    reader.onload = ()=>{
-      const img = new Image();
-      img.onload = ()=>{
-        const scale = Math.min(1, maxW / img.width);
-        const w = Math.round(img.width*scale), h = Math.round(img.height*scale);
-        const canvas = document.createElement('canvas');
-        canvas.width = w; canvas.height = h;
-        canvas.getContext('2d').drawImage(img,0,0,w,h);
-        resolve(canvas.toDataURL('image/jpeg', quality));
-      };
-      img.onerror = reject;
-      img.src = reader.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-function readFileAsDataUrl(file){
-  return new Promise((resolve,reject)=>{
-    const reader = new FileReader();
-    reader.onload = ()=> resolve(reader.result);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-function dataUrlToBlob(dataUrl){
-  const [header, base64] = dataUrl.split(',');
-  const mimeMatch = header.match(/data:(.*?);base64/);
-  const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
-  const binary = atob(base64);
-  const array = new Uint8Array(binary.length);
-  for(let i=0; i<binary.length; i++) array[i] = binary.charCodeAt(i);
-  return new Blob([array], { type: mime });
-}
-
-function openPdfAttachment(pdf){
-  if(!pdf.data){ toast('Este PDF foi salvo apenas na pasta do computador'); return; }
-  try{
-    const url = URL.createObjectURL(dataUrlToBlob(pdf.data));
-    document.getElementById('pdfViewerTitulo').textContent = pdf.titulo || pdf.nomeArquivo || 'Documento';
-    document.getElementById('pdfViewerFrame').src = url;
-    document.getElementById('overlayPdfViewer').dataset.blobUrl = url;
-    document.getElementById('overlayPdfViewer').dataset.nomeArquivo = pdf.nomeArquivo || pdf.titulo || 'documento.pdf';
-    document.getElementById('overlayPdfViewer').classList.add('open');
-  }catch(err){
-    toast('Não foi possível abrir o PDF');
-  }
-}
-function closePdfViewer(){
-  const overlay = document.getElementById('overlayPdfViewer');
-  const url = overlay.dataset.blobUrl;
-  document.getElementById('pdfViewerFrame').src = 'about:blank';
-  overlay.classList.remove('open');
-  if(url) setTimeout(()=> URL.revokeObjectURL(url), 300);
-}
-document.getElementById('btnFecharPdfViewer').onclick = closePdfViewer;
-document.getElementById('btnBaixarPdfViewer').onclick = ()=>{
-  const overlay = document.getElementById('overlayPdfViewer');
-  const url = overlay.dataset.blobUrl;
-  if(!url) return;
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = overlay.dataset.nomeArquivo || 'documento.pdf';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-};
-
-function baixarAnexoGenerico(anexo){
-  if(!anexo.data){ toast('Este arquivo foi salvo apenas na pasta do computador'); return; }
-  try{
-    const url = URL.createObjectURL(dataUrlToBlob(anexo.data));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = anexo.nomeArquivo || anexo.titulo || 'arquivo';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(()=> URL.revokeObjectURL(url), 60000);
-  }catch(err){
-    toast('Não foi possível baixar o arquivo');
-  }
-}
-
-function iconeEDescricaoArquivo(nomeArquivo){
-  const ext = (nomeArquivo || '').split('.').pop().toLowerCase();
-  if(['backup','rsc'].includes(ext)) return { icone:'🛰️', label:'Backup Mikrotik' };
-  if(['cfg','conf','bin'].includes(ext)) return { icone:'🔧', label:'Backup de Configuração' };
-  if(['doc','docx'].includes(ext)) return { icone:'📝', label:'Documento Word' };
-  if(['xls','xlsx'].includes(ext)) return { icone:'📊', label:'Planilha' };
-  if(['zip','rar','7z'].includes(ext)) return { icone:'🗜️', label:'Arquivo compactado' };
-  if(['txt'].includes(ext)) return { icone:'📄', label:'Texto' };
-  return { icone:'📎', label:'Arquivo' };
-}
-
-let attachTarget = null; // {kind:'note'|'os', id}
-
-function openPhotoModal(noteId){
-  openAttachModal('note', noteId);
-}
-function openAttachModal(kind, id){
-  attachTarget = { kind, id };
-  document.getElementById('foto_titulo').value = '';
-  document.getElementById('foto_arquivo').value = '';
-  document.getElementById('foto_previewWrap').style.display = 'none';
-  document.getElementById('overlayFoto').classList.add('open');
-  document.getElementById('foto_titulo').focus();
-}
-function closePhotoModal(){
-  document.getElementById('overlayFoto').classList.remove('open');
-  attachTarget = null;
-}
-document.getElementById('btnCancelFoto').onclick = closePhotoModal;
-document.getElementById('foto_arquivo').addEventListener('change', async (e)=>{
-  const file = e.target.files[0];
-  if(!file) return;
-  const preview = document.getElementById('foto_preview');
-  if(file.type.startsWith('image/')){
-    preview.src = URL.createObjectURL(file);
-    document.getElementById('foto_previewWrap').style.display = '';
-  }else{
-    preview.removeAttribute('src');
-    document.getElementById('foto_previewWrap').style.display = 'none';
-    if(!document.getElementById('foto_titulo').value){
-      document.getElementById('foto_titulo').value = file.name.replace(/\.[^.]+$/,'');
-    }
-  }
-});
-
-document.getElementById('formFoto').addEventListener('submit', async (e)=>{
-  e.preventDefault();
-  const titulo = document.getElementById('foto_titulo').value.trim();
-  const file = document.getElementById('foto_arquivo').files[0];
-  if(!titulo || !file){ toast('Preencha o título e escolha um arquivo'); return; }
-  const btn = document.getElementById('btnSalvarFoto');
-  btn.disabled = true; btn.textContent = 'Salvando…';
-
-  try{
-    let saved = null;
-    if(window.showDirectoryPicker && attachTarget && attachTarget.kind === 'note'){
-      try{ saved = await saveFotoToDisk(titulo, file); }catch(err){ saved = null; }
-    }
-    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
-    const isImage = file.type.startsWith('image/');
-    const tipo = isPdf ? 'pdf' : (isImage ? 'imagem' : 'arquivo');
-    const foto = { id: uid(), titulo, criadoEm: Date.now(), tipo, nomeArquivo: file.name, tamanho: file.size };
-    if(isImage) foto.thumb = await makeCompressedImage(file, 480, 0.72);
-    else foto.data = await readFileAsDataUrl(file);
-    if(saved){
-      foto.salvaEmDisco = true;
-      foto.pasta = saved.pasta;
-      foto.arquivo = saved.arquivo;
-    }else{
-      foto.salvaEmDisco = false;
-      if(isImage){
-        foto.full = await makeCompressedImage(file, 1280, 0.8);
-      }
-    }
-    if(attachTarget && attachTarget.kind === 'os'){
-      const os = ordensServico.find(x=>x.id===attachTarget.id);
-      if(os){
-        os.anexos = os.anexos || [];
-        os.anexos.push(foto);
-        os.modificadoEm = Date.now();
-        saveOS();
-        renderOSAnexos(os.anexos);
-        renderOS();
-      }
-    }else{
-      const n = notes.find(x=>x.id===(attachTarget ? attachTarget.id : null));
-      if(n){
-        n.fotos = n.fotos || [];
-        n.fotos.push(foto);
-        n.modificadoEm = Date.now();
-        saveNotes();
-        renderNotes();
-      }
-    }
-    closePhotoModal();
-    toast(saved ? `Foto salva em ${CONFIG.fotosPathHint}\\${saved.pasta}` : 'Anexo salvo dentro do sistema');
-  }catch(err){
-    toast('Não foi possível salvar o anexo');
-  }finally{
-    btn.disabled = false; btn.textContent = 'Salvar anexo';
-  }
-});
-
-function openLightbox(foto){
-  document.getElementById('lb_img').src = foto.full || foto.thumb;
-  document.getElementById('lb_caption').textContent = foto.titulo;
-  document.getElementById('lb_path').textContent = foto.salvaEmDisco
-    ? `Salva em: ${CONFIG.fotosPathHint}\\${foto.pasta}\\${foto.arquivo}`
-    : 'Salva apenas dentro do sistema (este navegador não criou uma pasta no disco)';
-  document.getElementById('lightbox').classList.add('open');
-}
-document.getElementById('lb_close').onclick = ()=> document.getElementById('lightbox').classList.remove('open');
-document.getElementById('lightbox').addEventListener('click', (e)=>{
-  if(e.target.id === 'lightbox') document.getElementById('lightbox').classList.remove('open');
-});
-
 function todayISO(){
   const d = new Date();
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 }
-
-const EVENT_TYPES = {
-  visita:   { label:'Visita técnica', color:'#5b9bd9' },
-  reuniao:  { label:'Reunião',        color:'#d97ba0' },
-  lembrete: { label:'Lembrete',       color:'#e0c34e' },
-  outro:    { label:'Outro',          color:'#6fae76' }
-};
-const PERSONAL_EVENT_TYPES = {
-  compromisso: { label:'Compromisso', color:'#9b8cc2' },
-  saude:       { label:'Saúde',       color:'#d97b7b' },
-  financeiro:  { label:'Financeiro',  color:'#e0a458' },
-  lazer:       { label:'Lazer',       color:'#6fb0ae' },
-  lembrete:    { label:'Lembrete',    color:'#e0c34e' }
-};
-
-const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-
-// Fábrica: cria uma agenda independente (calendário + painel + modal), reaproveitada
-// pela Agenda de Serviços (com vínculo a agências) e pela Agenda Pessoal (sem vínculo).
-function createAgenda(cfg){
-  const el = (id)=> document.getElementById(cfg.prefix + '_' + id);
-  const state = {
-    events: [],
-    calMonth: (()=>{ const d = new Date(); d.setDate(1); return d; })(),
-    selectedDate: todayISO(),
-    editingId: null
-  };
-
-  function load(){
-    try{
-      const raw = localStorage.getItem(cfg.storageKey);
-      state.events = raw ? JSON.parse(raw) : [];
-    }catch(e){ state.events = []; }
-    if(cfg.hasAgencyLink){
-      let changed = false;
-      state.events.forEach(ev=>{
-        if(ev.agenciaId && !ev.localRef){ ev.localRef = { tipo:'ag', id: ev.agenciaId }; changed = true; }
-      });
-      if(changed) save();
-    }
-  }
-  function save(){ localStorage.setItem(cfg.storageKey, JSON.stringify(state.events)); }
-
-  function renderCalendar(){
-    el('calTitle').textContent = MESES[state.calMonth.getMonth()] + ' de ' + state.calMonth.getFullYear();
-    const grid = el('calGrid');
-    grid.innerHTML = '';
-
-    const firstWeekday = new Date(state.calMonth.getFullYear(), state.calMonth.getMonth(), 1).getDay();
-    const daysInMonth = new Date(state.calMonth.getFullYear(), state.calMonth.getMonth()+1, 0).getDate();
-    const daysInPrevMonth = new Date(state.calMonth.getFullYear(), state.calMonth.getMonth(), 0).getDate();
-    const today = todayISO();
-
-    const cells = [];
-    for(let i=firstWeekday-1; i>=0; i--){ cells.push({ day: daysInPrevMonth - i, other:true, iso:null }); }
-    for(let d=1; d<=daysInMonth; d++){
-      const iso = state.calMonth.getFullYear() + '-' + String(state.calMonth.getMonth()+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
-      cells.push({ day:d, other:false, iso });
-    }
-    while(cells.length % 7 !== 0){ cells.push({ day: cells.length, other:true, iso:null }); }
-
-    cells.forEach(c=>{
-      const cell = document.createElement('div');
-      cell.className = 'cal-day' + (c.other?' other':'') + (c.iso===today?' today':'') + (c.iso===state.selectedDate?' selected':'');
-      const num = document.createElement('div');
-      num.className = 'num'; num.textContent = c.day;
-      cell.appendChild(num);
-
-      if(c.iso){
-        const dayEvents = state.events.filter(e=>e.data===c.iso);
-        if(dayEvents.length){
-          const dots = document.createElement('div');
-          dots.className = 'cal-dots';
-          dayEvents.slice(0,4).forEach(e=>{
-            const dot = document.createElement('span');
-            dot.style.background = cfg.types[e.tipo]?.color || '#4fb8ac';
-            dots.appendChild(dot);
-          });
-          cell.appendChild(dots);
-        }
-        cell.onclick = ()=>{ state.selectedDate = c.iso; renderCalendar(); renderDayPanel(); };
-      }
-      grid.appendChild(cell);
-    });
-  }
-
-  function renderDayPanel(){
-    const [y,m,d] = state.selectedDate.split('-');
-    const dt = new Date(y, m-1, d);
-    el('panelDate').textContent = dt.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long' });
-
-    const list = el('agendaList');
-    list.innerHTML = '';
-    const dayEvents = state.events.filter(e=>e.data===state.selectedDate)
-      .sort((a,b)=> (a.hora||'99:99').localeCompare(b.hora||'99:99'));
-
-    if(!dayEvents.length){
-      list.innerHTML = '<div class="agenda-empty">Nenhum compromisso neste dia.</div>';
-      return;
-    }
-    dayEvents.forEach(ev=>{
-      const card = document.createElement('div');
-      card.className = 'evt-card' + (ev.concluida ? ' done' : '');
-      card.style.setProperty('--evt-color', cfg.types[ev.tipo]?.color || '#4fb8ac');
-
-      const chk = document.createElement('input');
-      chk.type = 'checkbox'; chk.className = 'evt-check'; chk.checked = !!ev.concluida;
-      chk.onclick = (e)=>{ e.stopPropagation(); toggleConcluida(ev); };
-
-      const title = document.createElement('div');
-      title.className = 'evt-title'; title.textContent = ev.titulo || '(sem título)';
-
-      const meta = document.createElement('div');
-      meta.className = 'evt-meta';
-      const local = (cfg.hasAgencyLink && ev.localRef) ? findLocalById(ev.localRef.tipo, ev.localRef.id) : null;
-      meta.textContent = [ev.hora, cfg.types[ev.tipo]?.label, local ? local.nome : null].filter(Boolean).join(' · ');
-
-      card.append(chk, title, meta);
-      card.onclick = ()=> openModal(ev.id);
-      list.appendChild(card);
-    });
-  }
-
-  function toggleConcluida(ev){
-    const wasNotDone = !ev.concluida;
-    ev.concluida = !ev.concluida;
-    if(cfg.hasAgencyLink && wasNotDone && ev.concluida && ev.tipo==='visita' && ev.localRef){
-      const loc = findLocalById(ev.localRef.tipo, ev.localRef.id);
-      if(loc){
-        loc.historicoVisitas = loc.historicoVisitas || [];
-        loc.historicoVisitas.push({ id: uid(), data: ev.data, obs: 'Via Agenda de Serviços: ' + (ev.titulo||'') });
-        recomputeUltimaVisita(loc);
-        saveLocalByTipo(ev.localRef.tipo);
-        toast('Visita registrada no histórico do local');
-      }
-    }
-    save();
-    renderDayPanel();
-    renderCalendar();
-    if(cfg.hasAgencyLink) render();
-  }
-
-  function renderToday(){
-    const today = todayISO();
-    const box = el('agendaToday');
-    const list = state.events.filter(e=>e.data===today && !e.concluida);
-    box.innerHTML = list.length
-      ? `<span class="dot"></span> Hoje você tem <b>${list.length}</b> compromisso${list.length>1?'s':''} pendente${list.length>1?'s':''}.`
-      : `<span class="dot"></span> Nenhum compromisso pendente para hoje.`;
-    box.onclick = ()=>{
-      state.selectedDate = today;
-      state.calMonth = new Date(); state.calMonth.setDate(1);
-      renderCalendar(); renderDayPanel();
-    };
-  }
-
-  function populateAgenciaSelect(){
-    if(!cfg.hasAgencyLink) return;
-    const sel = el('ev_agencia');
-    sel.innerHTML = '<option value="">— nenhum —</option>';
-    getAllLocationOptions().forEach(grupo=>{
-      const optgroup = document.createElement('optgroup');
-      optgroup.label = grupo.label;
-      grupo.items.forEach(it=>{
-        const opt = document.createElement('option');
-        opt.value = grupo.tipo + ':' + it.id;
-        opt.textContent = it.nome;
-        optgroup.appendChild(opt);
-      });
-      sel.appendChild(optgroup);
-    });
-  }
-
-  function openModal(id, prefillDate, prefillLocalRef){
-    state.editingId = id || null;
-    const ev = id ? state.events.find(x=>x.id===id) : null;
-    populateAgenciaSelect();
-    el('eventoModalTitle').textContent = ev ? 'Editar compromisso' : (cfg.hasAgencyLink ? 'Novo compromisso' : 'Novo compromisso pessoal');
-    el('btnDeleteEvento').style.display = ev ? '' : 'none';
-
-    el('ev_titulo').value = ev ? ev.titulo||'' : '';
-    el('ev_data').value = ev ? ev.data : (prefillDate || state.selectedDate);
-    el('ev_hora').value = ev ? (ev.hora||'') : '';
-    el('ev_tipo').value = ev ? ev.tipo : Object.keys(cfg.types)[0];
-    if(cfg.hasAgencyLink) el('ev_agencia').value = (ev && ev.localRef) ? (ev.localRef.tipo+':'+ev.localRef.id) : prefillLocalRef ? (prefillLocalRef.tipo+':'+prefillLocalRef.id) : '';
-    el('ev_obs').value = ev ? (ev.obs||'') : '';
-
-    el('overlayEvento').classList.add('open');
-    el('ev_titulo').focus();
-  }
-  function closeModal(){
-    el('overlayEvento').classList.remove('open');
-    state.editingId = null;
-  }
-
-  function init(){
-    el('btnNovoEvento').onclick = ()=> openModal(null);
-    el('btnCancelEvento').onclick = closeModal;
-
-    el('formEvento').addEventListener('submit', (e)=>{
-      e.preventDefault();
-      let localRef = null;
-      if(cfg.hasAgencyLink){
-        const raw = el('ev_agencia').value;
-        if(raw){ const [tipo,id] = raw.split(':'); localRef = { tipo, id }; }
-      }
-      const record = {
-        titulo: el('ev_titulo').value.trim(),
-        data: el('ev_data').value,
-        hora: el('ev_hora').value,
-        tipo: el('ev_tipo').value,
-        localRef: localRef,
-        obs: el('ev_obs').value.trim()
-      };
-      if(!record.titulo || !record.data){ toast('Preencha ao menos título e data'); return; }
-
-      if(state.editingId){
-        const idx = state.events.findIndex(x=>x.id===state.editingId);
-        state.events[idx] = {...state.events[idx], ...record};
-        if(cfg.hasAgencyLink && localRef) logActivity('Compromisso editado', record.titulo, localRef);
-      }else{
-        record.id = uid();
-        record.concluida = false;
-        state.events.push(record);
-        if(cfg.hasAgencyLink && localRef) logActivity('Compromisso criado', record.titulo, localRef);
-      }
-      save();
-      state.selectedDate = record.data;
-      renderCalendar(); renderDayPanel(); renderToday();
-      closeModal();
-      toast('Salvo');
-    });
-
-    el('btnDeleteEvento').onclick = ()=>{
-      if(!state.editingId) return;
-      if(confirm('Excluir este compromisso?')){
-        const removed = state.events.find(x=>x.id===state.editingId);
-        state.events = state.events.filter(x=>x.id!==state.editingId);
-        save();
-        if(cfg.hasAgencyLink && removed && removed.localRef) logActivity('Compromisso excluído', removed.titulo, removed.localRef);
-        renderCalendar(); renderDayPanel(); renderToday();
-        closeModal();
-        toast('Compromisso excluído');
-      }
-    };
-
-    el('calPrev').onclick = ()=>{ state.calMonth.setMonth(state.calMonth.getMonth()-1); renderCalendar(); };
-    el('calNext').onclick = ()=>{ state.calMonth.setMonth(state.calMonth.getMonth()+1); renderCalendar(); };
-    el('calHoje').onclick = ()=>{
-      state.calMonth = new Date(); state.calMonth.setDate(1);
-      state.selectedDate = todayISO();
-      renderCalendar(); renderDayPanel();
-    };
-  }
-
-  return {
-    load,
-    save,
-    refresh(){ renderCalendar(); renderDayPanel(); renderToday(); },
-    init,
-    openModal,
-    getAllEvents(){ return state.events; },
-    getPendingToday(){ return state.events.filter(e=>e.data===todayISO() && !e.concluida); }
-  };
-}
-
-const agendaServicos = createAgenda({ prefix:'sv', storageKey:'sigp_eventos_v1', types: EVENT_TYPES, hasAgencyLink:true });
-const agendaPessoal  = createAgenda({ prefix:'ps', storageKey:'sigp_eventos_pessoal_v1', types: PERSONAL_EVENT_TYPES, hasAgencyLink:false });
 
 // ---- fábrica genérica de cadastro de locais (usada por Rodoviárias e Garagens) ----
 function locationToolbarHTML(cfg){
@@ -5359,22 +3251,6 @@ function findLocalById(tipo, id){
 function localRefMatches(a, b){
   return !!a && !!b && a.tipo===b.tipo && a.id===b.id;
 }
-function localDisplayDate(iso){
-  return iso ? formatDateBR(iso) : 'sem data';
-}
-function createLinkedNote(tipo, id){
-  const now = Date.now();
-  const n = { id: uid(), texto:'', observacao:'', coluna:'fila', cor: NOTE_COLORS[Math.floor(Math.random()*NOTE_COLORS.length)],
-    criadoEm: now, modificadoEm: now, statusModificadoEm: now, arquivada:false, fotos:[], local:{tipo, id} };
-  notes.unshift(n);
-  saveNotes();
-  logActivity('Nota criada', 'Nota vinculada ao local', { tipo, id });
-  switchTab('notas');
-  setTimeout(()=>{
-    const card = document.querySelector(`.note-card[data-id="${n.id}"] textarea`);
-    if(card) card.focus();
-  }, 0);
-}
 function localAddressQuery(local){
   return [local.endereco, local.numero, local.cidade, 'Brasil'].filter(Boolean).join(', ');
 }
@@ -5403,9 +3279,6 @@ function openLocalDetails(tipo, id){
   const local = findLocalById(tipo, id);
   if(!local) return;
   const ref = { tipo, id };
-  const linkedNotes = notes.filter(n=>localRefMatches(n.local, ref));
-  const linkedEvents = agendaServicos.getAllEvents().filter(e=>localRefMatches(e.localRef, ref))
-    .sort((a,b)=> (a.data||'').localeCompare(b.data||'')).reverse();
   const localHistory = activityLog.filter(entry=>localRefMatches(entry.local, ref)).slice(0,8);
   const resp = (local.responsaveis||[]).map(r=>r.nome).filter(Boolean).join(', ') || '—';
   const prov = (local.provedores||[]).map(r=>r.nome).filter(Boolean).join(', ') || '—';
@@ -5426,12 +3299,6 @@ function openLocalDetails(tipo, id){
       <div class="local-detail-field"><div class="local-detail-label">Última visita</div><div class="local-detail-value">${esc(local.ultimaVisita ? formatDateBR(local.ultimaVisita) : '—')}</div></div>
     </div>
     ${local.obs ? `<div class="local-detail-section"><h3>Observações</h3><div class="local-detail-value">${esc(local.obs)}</div></div>` : ''}
-    <div class="local-detail-section"><h3>Notas vinculadas (${linkedNotes.length})</h3><div class="local-detail-list">
-      ${linkedNotes.length ? linkedNotes.slice(0,6).map(n=>`<div class="local-detail-item">${esc(n.texto||'(nota vazia)')} <span class="r-tag">· ${esc(n.coluna||'fila')}</span></div>`).join('') : '<div class="local-detail-empty">Nenhuma nota vinculada.</div>'}
-    </div></div>
-    <div class="local-detail-section"><h3>Compromissos de serviço (${linkedEvents.length})</h3><div class="local-detail-list">
-      ${linkedEvents.length ? linkedEvents.slice(0,6).map(e=>`<div class="local-detail-item">${esc(e.titulo||'(sem título)')} <span class="r-tag">· ${esc(localDisplayDate(e.data))}${e.concluida ? ' · concluído' : ''}</span></div>`).join('') : '<div class="local-detail-empty">Nenhum compromisso vinculado.</div>'}
-    </div></div>
     <div class="local-detail-section"><h3>Histórico deste local</h3><div class="local-detail-list">
       ${localHistory.length ? localHistory.map(entry=>`<div class="local-detail-item">${esc(formatDateTimeBR(entry.ts))} · <b>${esc(entry.acao)}</b>${entry.detalhe ? ' · '+esc(entry.detalhe) : ''}</div>`).join('') : '<div class="local-detail-empty">Nenhuma atividade registrada para este local.</div>'}
     </div></div>
@@ -5447,16 +3314,6 @@ function openLocalDetails(tipo, id){
     switchTab(tipo==='ag' ? 'agencias' : tipo);
     setTimeout(()=>{ if(tipo==='ag') openModal(id); else if(tipo==='rv') locRodoviarias.openModal(id); else if(tipo==='gr') locGaragens.openModal(id); }, 80);
   };
-  document.getElementById('localDetalheNota').onclick = ()=>{
-    document.getElementById('overlayLocalDetalhe').classList.remove('open');
-    createLinkedNote(tipo, id);
-  };
-  document.getElementById('localDetalheCompromisso').onclick = ()=>{
-    document.getElementById('overlayLocalDetalhe').classList.remove('open');
-    switchTab('agenda-servicos');
-    setTimeout(()=> agendaServicos.openModal(null, todayISO(), ref), 80);
-  };
-  document.getElementById('localDetalheCompromisso').style.display = '';
   document.getElementById('overlayLocalDetalhe').classList.add('open');
 }
 document.getElementById('localDetalheFechar').onclick = ()=> document.getElementById('overlayLocalDetalhe').classList.remove('open');
@@ -5537,141 +3394,49 @@ function diasAte(iso){
   const alvo = new Date(y, m-1, d);
   return Math.round((alvo - hoje) / 86400000);
 }
-agendaServicos.init();
-agendaPessoal.init();
 
-// ---- Sistemas de TI + Referência de rede ----
-const SISTEMAS_KEY = 'ti_sistemas_v1';
-const REDEREF_KEY  = 'ti_rederef_v1';
-let sistemas = [];
-let redeRefs = [];
+// ---- criptografia do backup (AES-256-GCM + PBKDF2) ----
+function bufToB64(buf){
+  let binary = '';
+  const bytes = new Uint8Array(buf);
+  for(let i=0;i<bytes.byteLength;i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary);
+}
+function b64ToBuf(b64){
+  const binary = atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++) bytes[i] = binary.charCodeAt(i);
+  return bytes.buffer;
+}
+async function deriveKey(password, saltBytes){
+  const enc = new TextEncoder();
+  const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name:'PBKDF2', salt: saltBytes, iterations: 150000, hash:'SHA-256' },
+    keyMaterial,
+    { name:'AES-GCM', length:256 },
+    false,
+    ['encrypt','decrypt']
+  );
+}
+async function encryptString(password, plainText){
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(password, salt);
+  const ciphertext = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(plainText));
+  return { sigpEncrypted:true, v:1, algo:'AES-256-GCM+PBKDF2', salt:bufToB64(salt), iv:bufToB64(iv), data:bufToB64(ciphertext) };
+}
+async function decryptString(password, envelope){
+  const salt = b64ToBuf(envelope.salt);
+  const iv = b64ToBuf(envelope.iv);
+  const key = await deriveKey(password, salt);
+  const data = b64ToBuf(envelope.data);
+  const plainBuf = await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, data); // lança erro se a senha estiver errada
+  return new TextDecoder().decode(plainBuf);
+}
 
-const TIPOS_SISTEMA = ['Servidor','Monitoramento','Backup','Virtualização (VM)','Firewall/Rede','Armazenamento','Impressão','Painel/Dashboard','Outro'];
-
-document.getElementById('toolbar_sys').innerHTML = `
-  <input type="text" id="sys_search" placeholder="Buscar por nome, tipo ou IP…">
-  <button class="ghost small" id="sys_btnExport">Exportar backup</button>
-  <button class="ghost small" id="sys_btnExportCSV">Exportar CSV</button>
-  <button class="ghost small" id="sys_btnImportCSV" title="Importar sistemas de um CSV, com prévia antes de gravar">Importar CSV</button>
-  <button class="ghost small" id="sys_btnImport">Importar backup</button>
-  <input type="file" id="sys_importFile" accept="application/json" style="display:none">
-  <button class="primary" id="sys_btnNew">+ Novo sistema</button>
-  <button class="ghost small" id="sys_btnAccount" title="Conta">⚙</button>
-  <button class="ghost small" id="sys_btnLogout">Sair</button>
-`;
-
-document.getElementById('view_sys').innerHTML = `
-  <div class="count" id="sys_count"></div>
-  <table id="sys_table">
-    <thead><tr>
-      <th style="width:24%">Nome</th>
-      <th style="width:16%">Tipo</th>
-      <th style="width:20%">URL / IP</th>
-      <th style="width:16%">Usuário</th>
-      <th style="width:24%">Ações</th>
-    </tr></thead>
-    <tbody id="sys_tbody"></tbody>
-  </table>
-  <div class="empty" id="sys_emptyState" style="display:none">
-    <b>Nenhum sistema cadastrado ainda</b>
-    Clique em "+ Novo sistema" para começar.
-  </div>
-
-  <div class="section-divider">Referência de rede <span class="hint">sub-redes, portas, endpoints — sem senha</span></div>
-  <div class="inline-toolbar">
-    <button class="ghost small" id="net_btnNew">+ nova referência</button>
-    <button class="ghost small" id="net_btnExport">Exportar</button>
-    <button class="ghost small" id="net_btnExportCSV">Exportar CSV</button>
-    <button class="ghost small" id="net_btnImport">Importar</button>
-    <input type="file" id="net_importFile" accept="application/json" style="display:none">
-  </div>
-  <table id="net_table">
-    <thead><tr>
-      <th style="width:26%">Rede / Porta / Endpoint</th>
-      <th style="width:34%">Descrição</th>
-      <th style="width:26%">Observação</th>
-      <th style="width:14%">Ações</th>
-    </tr></thead>
-    <tbody id="net_tbody"></tbody>
-  </table>
-  <div class="empty" id="net_emptyState" style="display:none">
-    <b>Nenhuma referência cadastrada ainda</b>
-    Clique em "+ nova referência" para começar.
-  </div>
-`;
-
+// Diálogos de senha do backup (exportar e importar, de um cadastro ou de tudo).
 document.body.insertAdjacentHTML('beforeend', `
-<div class="overlay" id="sys_overlay">
-  <div class="modal">
-    <h2 id="sys_modalTitle">Novo sistema</h2>
-    <div class="sub">Os campos ficam salvos automaticamente neste navegador ao clicar em Salvar.</div>
-    <form id="sys_form">
-      <div class="field-grid">
-        <div class="full">
-          <label>Nome do sistema</label>
-          <input class="f" type="text" id="sys_f_nome" required placeholder="Ex: Zabbix, pfSense Eunápolis, Veeam">
-        </div>
-        <div>
-          <label>Tipo</label>
-          <select class="f" id="sys_f_tipo">
-            ${TIPOS_SISTEMA.map(t=>`<option value="${t}">${t}</option>`).join('')}
-          </select>
-        </div>
-        <div>
-          <label>URL / IP</label>
-          <input class="f mono-in" type="text" id="sys_f_urlIp" placeholder="https://... ou 10.0.0.x">
-        </div>
-        <div class="full">
-          <label>Usuário</label>
-          <input class="f mono-in" type="text" id="sys_f_usuario">
-        </div>
-        <div class="bitwarden-hint">🔒 A senha não fica aqui — guarde no Bitwarden e, se quiser, cite o nome do item nas observações.</div>
-        <div class="full">
-          <label>Observações</label>
-          <textarea class="f" id="sys_f_observacao"></textarea>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="ghost" id="sys_btnDelete" style="display:none;color:var(--danger);border-color:var(--danger)">Excluir</button>
-        <div class="right">
-          <button type="button" class="ghost" id="sys_btnCancel">Cancelar</button>
-          <button type="submit" class="primary">Salvar</button>
-        </div>
-      </div>
-    </form>
-  </div>
-</div>
-
-<div class="overlay" id="net_overlay">
-  <div class="modal">
-    <h2 id="net_modalTitle">Nova referência de rede</h2>
-    <div class="sub">Os campos ficam salvos automaticamente neste navegador ao clicar em Salvar.</div>
-    <form id="net_form">
-      <div class="field-grid">
-        <div class="full">
-          <label>Rede / Porta / Endpoint</label>
-          <input class="f mono-in" type="text" id="net_f_rede" required placeholder="Ex: 10.99.0.0/19, porta 993, endpoint WireGuard">
-        </div>
-        <div class="full">
-          <label>Descrição</label>
-          <input class="f" type="text" id="net_f_descricao" required placeholder="Ex: rede interna, IMAP, arquivos">
-        </div>
-        <div class="full">
-          <label>Observações</label>
-          <textarea class="f" id="net_f_observacao"></textarea>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="ghost" id="net_btnDelete" style="display:none;color:var(--danger);border-color:var(--danger)">Excluir</button>
-        <div class="right">
-          <button type="button" class="ghost" id="net_btnCancel">Cancelar</button>
-          <button type="submit" class="primary">Salvar</button>
-        </div>
-      </div>
-    </form>
-  </div>
-</div>
-
 <div class="overlay" id="overlayExportPass">
   <div class="modal" style="max-width:380px">
     <h2>Proteger backup com senha</h2>
@@ -5723,255 +3488,6 @@ document.body.insertAdjacentHTML('beforeend', `
 </div>
 `);
 
-let editingSistemaId = null;
-let editingRedeRefId = null;
-
-function loadSistemas(){
-  try{ sistemas = JSON.parse(localStorage.getItem(SISTEMAS_KEY)) || []; }catch(e){ sistemas = []; }
-}
-function saveSistemas(){ localStorage.setItem(SISTEMAS_KEY, JSON.stringify(sistemas)); }
-function loadRedeRefs(){
-  try{ redeRefs = JSON.parse(localStorage.getItem(REDEREF_KEY)) || []; }catch(e){ redeRefs = []; }
-}
-function saveRedeRefs(){ localStorage.setItem(REDEREF_KEY, JSON.stringify(redeRefs)); }
-
-function renderSistemas(){
-  const q = document.getElementById('sys_search').value.trim().toLowerCase();
-  const filtered = sistemas.filter(s=> !q || [s.nome,s.tipo,s.urlIp,s.usuario].join(' ').toLowerCase().includes(q))
-    .sort((a,b)=> (a.nome||'').localeCompare(b.nome||''));
-
-  document.getElementById('sys_count').textContent = filtered.length + (filtered.length===1 ? ' sistema' : ' sistemas') + (q ? ` encontrados para "${q}"` : ' cadastrados');
-  const tbody = document.getElementById('sys_tbody');
-  tbody.innerHTML = '';
-  document.getElementById('sys_table').style.display = filtered.length ? '' : 'none';
-  document.getElementById('sys_emptyState').style.display = filtered.length ? 'none' : '';
-
-  filtered.forEach(s=>{
-    const tr = document.createElement('tr');
-    const tdNome = document.createElement('td'); tdNome.className='name'; tdNome.onclick=()=>openSistemaModal(s.id);
-    tdNome.innerHTML = `<div class="n">${esc(s.nome||'—')}</div>`;
-    const tdTipo = document.createElement('td'); tdTipo.textContent = s.tipo || '—';
-    const tdUrl = document.createElement('td'); tdUrl.className='mono'+(s.urlIp?'':' missing'); tdUrl.textContent = s.urlIp || 'sem endereço';
-    const tdUser = document.createElement('td'); tdUser.className='mono'+(s.usuario?'':' missing'); tdUser.textContent = s.usuario || '—';
-    const tdAct = document.createElement('td'); tdAct.className='actions';
-    if(s.urlIp && /^https?:\/\//i.test(s.urlIp)){
-      const a = document.createElement('a'); a.href=s.urlIp; a.target='_blank'; a.title='Abrir';
-      const b = document.createElement('button'); b.className='icon small'; b.textContent='🔗';
-      a.appendChild(b); tdAct.appendChild(a);
-    }
-    const copyBtn = document.createElement('button'); copyBtn.className='icon small'; copyBtn.title='Copiar dados';
-    copyBtn.textContent='📄';
-    copyBtn.onclick = (e)=>{ e.stopPropagation(); copyText([s.nome, s.tipo, s.urlIp, s.usuario ? 'Usuário: '+s.usuario : null, s.observacao].filter(Boolean).join('\n'), 'Copiado'); };
-    tdAct.appendChild(copyBtn);
-    const editBtn = document.createElement('button'); editBtn.className='icon small'; editBtn.title='Editar'; editBtn.textContent='✎';
-    editBtn.onclick = (e)=>{ e.stopPropagation(); openSistemaModal(s.id); };
-    tdAct.appendChild(editBtn);
-    tr.append(tdNome, tdTipo, tdUrl, tdUser, tdAct);
-    tbody.appendChild(tr);
-  });
-}
-
-function openSistemaModal(id){
-  editingSistemaId = id || null;
-  const s = id ? sistemas.find(x=>x.id===id) : null;
-  document.getElementById('sys_modalTitle').textContent = s ? 'Editar sistema' : 'Novo sistema';
-  document.getElementById('sys_btnDelete').style.display = s ? '' : 'none';
-  document.getElementById('sys_f_nome').value = s ? s.nome||'' : '';
-  document.getElementById('sys_f_tipo').value = s ? s.tipo||TIPOS_SISTEMA[0] : TIPOS_SISTEMA[0];
-  document.getElementById('sys_f_urlIp').value = s ? s.urlIp||'' : '';
-  document.getElementById('sys_f_usuario').value = s ? s.usuario||'' : '';
-  document.getElementById('sys_f_observacao').value = s ? s.observacao||'' : '';
-  document.getElementById('sys_overlay').classList.add('open');
-  document.getElementById('sys_f_nome').focus();
-}
-function closeSistemaModal(){ document.getElementById('sys_overlay').classList.remove('open'); editingSistemaId=null; }
-
-document.getElementById('sys_btnNew').onclick = ()=> openSistemaModal(null);
-document.getElementById('sys_btnCancel').onclick = closeSistemaModal;
-document.getElementById('sys_btnAccount').onclick = ()=> document.getElementById('btnAccount').click();
-document.getElementById('sys_btnLogout').onclick = ()=> document.getElementById('btnLogout').click();
-document.getElementById('sys_search').addEventListener('input', renderSistemas);
-
-document.getElementById('sys_form').addEventListener('submit', (e)=>{
-  e.preventDefault();
-  const record = {
-    nome: document.getElementById('sys_f_nome').value.trim(),
-    tipo: document.getElementById('sys_f_tipo').value,
-    urlIp: document.getElementById('sys_f_urlIp').value.trim(),
-    usuario: document.getElementById('sys_f_usuario').value.trim(),
-    observacao: document.getElementById('sys_f_observacao').value.trim()
-  };
-  if(!record.nome){ toast('Dê um nome para o sistema'); return; }
-  if(editingSistemaId){
-    const idx = sistemas.findIndex(x=>x.id===editingSistemaId);
-    sistemas[idx] = {...sistemas[idx], ...record};
-    logActivity('Sistema de TI editado', record.nome);
-  }else{
-    record.id = uid();
-    sistemas.push(record);
-    logActivity('Sistema de TI criado', record.nome);
-  }
-  saveSistemas(); renderSistemas(); closeSistemaModal(); toast('Salvo');
-});
-document.getElementById('sys_btnDelete').onclick = ()=>{
-  if(!editingSistemaId) return;
-  if(confirm('Excluir este sistema? Essa ação não pode ser desfeita.')){
-    const removed = sistemas.find(x=>x.id===editingSistemaId);
-    sistemas = sistemas.filter(x=>x.id!==editingSistemaId);
-    saveSistemas(); renderSistemas(); closeSistemaModal();
-    logActivity('Sistema de TI excluído', removed ? removed.nome : '');
-    toast('Sistema excluído');
-  }
-};
-document.getElementById('sys_btnExport').onclick = ()=>{
-  requestPasswordExport(()=> sistemas, 'sistemas-backup');
-};
-document.getElementById('sys_btnExportCSV').onclick = ()=>{
-  const headers = ['Nome','Tipo','URL/IP','Usuário','Observação'];
-  const rows = sistemas.map(s=> [s.nome||'', s.tipo||'', s.urlIp||'', s.usuario||'', s.observacao||'']);
-  downloadCSV(`sistemas-${new Date().toISOString().slice(0,10)}.csv`, headers, rows);
-};
-document.getElementById('sys_btnImport').onclick = ()=> document.getElementById('sys_importFile').click();
-document.getElementById('sys_btnImportCSV').onclick = ()=> window.SIGP_IMPORTAR_CSV.abrir('sys');
-document.getElementById('sys_importFile').addEventListener('change', (e)=>{
-  const file = e.target.files[0]; if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ()=> handleEncryptedImportFile(reader.result, (imported)=>{
-    if(!Array.isArray(imported)){ toast('Arquivo inválido'); return; }
-    const existingIds = new Set(sistemas.map(d=>d.id));
-    imported.forEach(r=>{ if(!r.id||existingIds.has(r.id)) r.id=uid(); sistemas.push(r); });
-    saveSistemas(); renderSistemas();
-    toastResultadoImportacao(imported.length, 'sistema');
-  });
-  e.target.value='';
-  reader.readAsText(file);
-});
-
-// ---- Referência de rede ----
-function renderRedeRefs(){
-  const tbody = document.getElementById('net_tbody');
-  tbody.innerHTML = '';
-  const sorted = [...redeRefs].sort((a,b)=> (a.rede||'').localeCompare(b.rede||''));
-  document.getElementById('net_table').style.display = sorted.length ? '' : 'none';
-  document.getElementById('net_emptyState').style.display = sorted.length ? 'none' : '';
-  sorted.forEach(r=>{
-    const tr = document.createElement('tr');
-    const tdRede = document.createElement('td'); tdRede.className='mono name'; tdRede.textContent = r.rede; tdRede.onclick=()=>openRedeRefModal(r.id);
-    const tdDesc = document.createElement('td'); tdDesc.textContent = r.descricao || '—';
-    const tdObs = document.createElement('td'); tdObs.style.color='var(--text-dim)'; tdObs.style.fontSize='12.5px'; tdObs.textContent = r.observacao || '';
-    const tdAct = document.createElement('td'); tdAct.className='actions';
-    const copyBtn = document.createElement('button'); copyBtn.className='icon small'; copyBtn.title='Copiar'; copyBtn.textContent='📋';
-    copyBtn.onclick = (e)=>{ e.stopPropagation(); copyText(r.rede, 'Copiado'); };
-    const editBtn = document.createElement('button'); editBtn.className='icon small'; editBtn.title='Editar'; editBtn.textContent='✎';
-    editBtn.onclick = (e)=>{ e.stopPropagation(); openRedeRefModal(r.id); };
-    tdAct.append(copyBtn, editBtn);
-    tr.append(tdRede, tdDesc, tdObs, tdAct);
-    tbody.appendChild(tr);
-  });
-}
-function openRedeRefModal(id){
-  editingRedeRefId = id || null;
-  const r = id ? redeRefs.find(x=>x.id===id) : null;
-  document.getElementById('net_modalTitle').textContent = r ? 'Editar referência' : 'Nova referência de rede';
-  document.getElementById('net_btnDelete').style.display = r ? '' : 'none';
-  document.getElementById('net_f_rede').value = r ? r.rede||'' : '';
-  document.getElementById('net_f_descricao').value = r ? r.descricao||'' : '';
-  document.getElementById('net_f_observacao').value = r ? r.observacao||'' : '';
-  document.getElementById('net_overlay').classList.add('open');
-  document.getElementById('net_f_rede').focus();
-}
-function closeRedeRefModal(){ document.getElementById('net_overlay').classList.remove('open'); editingRedeRefId=null; }
-document.getElementById('net_btnNew').onclick = ()=> openRedeRefModal(null);
-document.getElementById('net_btnCancel').onclick = closeRedeRefModal;
-document.getElementById('net_form').addEventListener('submit', (e)=>{
-  e.preventDefault();
-  const record = {
-    rede: document.getElementById('net_f_rede').value.trim(),
-    descricao: document.getElementById('net_f_descricao').value.trim(),
-    observacao: document.getElementById('net_f_observacao').value.trim()
-  };
-  if(!record.rede || !record.descricao){ toast('Preencha rede e descrição'); return; }
-  if(editingRedeRefId){
-    const idx = redeRefs.findIndex(x=>x.id===editingRedeRefId);
-    redeRefs[idx] = {...redeRefs[idx], ...record};
-  }else{
-    record.id = uid();
-    redeRefs.push(record);
-  }
-  saveRedeRefs(); renderRedeRefs(); closeRedeRefModal(); toast('Salvo');
-});
-document.getElementById('net_btnDelete').onclick = ()=>{
-  if(!editingRedeRefId) return;
-  if(confirm('Excluir esta referência?')){
-    redeRefs = redeRefs.filter(x=>x.id!==editingRedeRefId);
-    saveRedeRefs(); renderRedeRefs(); closeRedeRefModal(); toast('Referência excluída');
-  }
-};
-document.getElementById('net_btnExport').onclick = ()=>{
-  requestPasswordExport(()=> redeRefs, 'referencia-rede-backup');
-};
-document.getElementById('net_btnExportCSV').onclick = ()=>{
-  const headers = ['Rede/Porta/Endpoint','Descrição','Observação'];
-  const rows = redeRefs.map(r=> [r.rede||'', r.descricao||'', r.observacao||'']);
-  downloadCSV(`referencia-rede-${new Date().toISOString().slice(0,10)}.csv`, headers, rows);
-};
-document.getElementById('net_btnImport').onclick = ()=> document.getElementById('net_importFile').click();
-document.getElementById('net_importFile').addEventListener('change', (e)=>{
-  const file = e.target.files[0]; if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ()=> handleEncryptedImportFile(reader.result, (imported)=>{
-    if(!Array.isArray(imported)){ toast('Arquivo inválido'); return; }
-    const existingIds = new Set(redeRefs.map(d=>d.id));
-    imported.forEach(r=>{ if(!r.id||existingIds.has(r.id)) r.id=uid(); redeRefs.push(r); });
-    saveRedeRefs(); renderRedeRefs();
-    toastResultadoImportacao(imported.length, 'rede');
-  });
-  e.target.value='';
-  reader.readAsText(file);
-});
-
-// ---- criptografia do backup (AES-256-GCM + PBKDF2) ----
-function bufToB64(buf){
-  let binary = '';
-  const bytes = new Uint8Array(buf);
-  for(let i=0;i<bytes.byteLength;i++) binary += String.fromCharCode(bytes[i]);
-  return btoa(binary);
-}
-function b64ToBuf(b64){
-  const binary = atob(b64);
-  const bytes = new Uint8Array(binary.length);
-  for(let i=0;i<binary.length;i++) bytes[i] = binary.charCodeAt(i);
-  return bytes.buffer;
-}
-async function deriveKey(password, saltBytes){
-  const enc = new TextEncoder();
-  const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey(
-    { name:'PBKDF2', salt: saltBytes, iterations: 150000, hash:'SHA-256' },
-    keyMaterial,
-    { name:'AES-GCM', length:256 },
-    false,
-    ['encrypt','decrypt']
-  );
-}
-async function encryptString(password, plainText){
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const key = await deriveKey(password, salt);
-  const ciphertext = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(plainText));
-  return { sigpEncrypted:true, v:1, algo:'AES-256-GCM+PBKDF2', salt:bufToB64(salt), iv:bufToB64(iv), data:bufToB64(ciphertext) };
-}
-async function decryptString(password, envelope){
-  const salt = b64ToBuf(envelope.salt);
-  const iv = b64ToBuf(envelope.iv);
-  const key = await deriveKey(password, salt);
-  const data = b64ToBuf(envelope.data);
-  const plainBuf = await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, data); // lança erro se a senha estiver errada
-  return new TextDecoder().decode(plainBuf);
-}
-
-function refreshSistemasTab(){ renderSistemas(); renderRedeRefs(); }
-
 // ---- backup unificado (protegido por senha obrigatória) ----
 const LASTBACKUP_KEY = 'sigp_last_backup';
 const BACKUP_HISTORY_KEY = 'sigp_backup_history_v1';
@@ -5990,14 +3506,10 @@ function registerBackupVersion(filename, payload){
 const ALL_STORAGE_KEYS = {
   agencias: 'ti_agencias_v1',
   rodoviarias: 'ti_rodoviarias_v1',
-  garagens: 'ti_garagens_v1',
-  sistemas: 'ti_sistemas_v1',
-  redeRefs: 'ti_rederef_v1',
-  notas: 'sigp_notes_v1',
-  ordensServico: 'sigp_os_v1',
-  ordensServicoContador: 'sigp_os_contador_v1'
+  garagens: 'ti_garagens_v1'
 };
 
+const PRIORITY_COLORS = { verde:'#6fae76', amarelo:'#e0c34e', vermelho:'#c1614f' };
 let pendingExportProvider = null;
 let pendingExportFilenamePrefix = 'backup';
 
@@ -6011,16 +3523,28 @@ function requestPasswordExport(dataProvider, filenamePrefix){
   document.getElementById('expass_senha').focus();
 }
 
-document.getElementById('btnExportTudo').onclick = ()=>{
-  requestPasswordExport(()=>{
-    const bundle = { exportadoEm: new Date().toISOString(), dados: {} };
-    Object.entries(ALL_STORAGE_KEYS).forEach(([nome,key])=>{
-      try{ bundle.dados[nome] = JSON.parse(localStorage.getItem(key) || '[]'); }
-      catch(e2){ bundle.dados[nome] = []; }
-    });
-    return bundle;
-  }, 'SIGp-backup-protegido');
-};
+function ligarBackupUnificado(){
+  document.getElementById('btnExportTudo').onclick = ()=>{
+    requestPasswordExport(()=>{
+      const bundle = { exportadoEm: new Date().toISOString(), dados: {} };
+      Object.entries(ALL_STORAGE_KEYS).forEach(([nome,key])=>{
+        try{ bundle.dados[nome] = JSON.parse(localStorage.getItem(key) || '[]'); }
+        catch(e2){ bundle.dados[nome] = []; }
+      });
+      return bundle;
+    }, 'SIGp-backup-protegido');
+  };
+  document.getElementById('btnImportTudo').onclick = ()=> document.getElementById('importTudoFile').click();
+  document.getElementById('importTudoFile').addEventListener('change', (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=> handleEncryptedImportFile(reader.result, restoreBundle);
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+}
+
 document.getElementById('expass_cancel').onclick = ()=> document.getElementById('overlayExportPass').classList.remove('open');
 
 document.getElementById('formExportPass').addEventListener('submit', async (e)=>{
@@ -6048,7 +3572,6 @@ document.getElementById('formExportPass').addEventListener('submit', async (e)=>
     if(pendingExportFilenamePrefix.startsWith('SIGp-backup')){
       localStorage.setItem(LASTBACKUP_KEY, Date.now().toString());
       registerBackupVersion(filename, payload);
-      renderBackupBanner();
     }
     document.getElementById('overlayExportPass').classList.remove('open');
     toast('Backup protegido por senha exportado');
@@ -6079,16 +3602,6 @@ function handleEncryptedImportFile(fileText, onRestore){
     onRestore(parsed);
   }
 }
-
-document.getElementById('btnImportTudo').onclick = ()=> document.getElementById('importTudoFile').click();
-document.getElementById('importTudoFile').addEventListener('change', (e)=>{
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ()=> handleEncryptedImportFile(reader.result, restoreBundle);
-  reader.readAsText(file);
-  e.target.value = '';
-});
 
 document.getElementById('impass_cancel').onclick = ()=> document.getElementById('overlayImportPass').classList.remove('open');
 
@@ -6155,41 +3668,6 @@ function restoreBundle(bundle){
     locGaragens.save(); locGaragens.refresh();
     resumo.push(['Garagens', r]);
   }
-  if(Array.isArray(bundle.dados.sistemas)){
-    const r = mergeArrayPreservingBoth(sistemas, bundle.dados.sistemas, porNomeNormalizado);
-    saveSistemas(); renderSistemas();
-    resumo.push(['Sistemas de TI', r]);
-  }
-  if(Array.isArray(bundle.dados.redeRefs)){
-    const r = mergeArrayPreservingBoth(redeRefs, bundle.dados.redeRefs, x=> normalizeName(x && x.rede));
-    saveRedeRefs(); renderRedeRefs();
-    resumo.push(['Referências de rede', r]);
-  }
-  if(Array.isArray(bundle.dados.notas)){
-    // Notas não têm uma chave de conteúdo confiável — duplicata aqui significa
-    // "já existe uma nota com esse mesmo id neste computador" (ex: backup já importado antes).
-    const r = mergeArrayPreservingBoth(notes, bundle.dados.notas, n => n && n.id);
-    saveNotes(); renderNotes();
-    resumo.push(['Notas', r]);
-  }
-  if(Array.isArray(bundle.dados.ordensServico)){
-    const r = mergeArrayPreservingBoth(
-      ordensServico,
-      bundle.dados.ordensServico,
-      o => o && o.protocolo,
-      (osImportada)=>{ osImportada.protocoloOriginalImportado = osImportada.protocolo; osImportada.protocolo = gerarProtocoloOS(); }
-    );
-    saveOS(); renderOS();
-    resumo.push(['Ordens de Serviço', r]);
-  }
-  if(bundle.dados.ordensServicoContador && typeof bundle.dados.ordensServicoContador === 'object'){
-    let contadorAtual = {};
-    try{ contadorAtual = JSON.parse(localStorage.getItem(OS_CONTADOR_KEY)) || {}; }catch(e){ contadorAtual = {}; }
-    Object.entries(bundle.dados.ordensServicoContador).forEach(([ano, numero])=>{
-      contadorAtual[ano] = Math.max(contadorAtual[ano] || 0, numero || 0);
-    });
-    localStorage.setItem(OS_CONTADOR_KEY, JSON.stringify(contadorAtual));
-  }
 
   const totalAdicionados = resumo.reduce((s,[,r])=> s + r.adicionados, 0);
   const totalDuplicados = resumo.reduce((s,[,r])=> s + r.duplicados, 0);
@@ -6198,7 +3676,7 @@ function restoreBundle(bundle){
   logActivity('Backup importado (dados adicionados, nada foi sobrescrito)', detalhe || '', { totalAdicionados, totalDuplicados });
 
   if(totalDuplicados > 0){
-    toast(`${totalAdicionados} registro(s) adicionado(s). ${totalDuplicados} possível(is) duplicata(s) mantida(s) — revise em Configurações → Duplicados (locais/sistemas/rede) ou nas próprias listas (notas/OS).`, 6000);
+    toast(`${totalAdicionados} registro(s) adicionado(s). ${totalDuplicados} possível(is) duplicata(s) mantida(s) — revise em Configurações → Duplicados.`, 6000);
   }else{
     toast(`${totalAdicionados} registro(s) adicionado(s) com sucesso, sem duplicatas aparentes.`);
   }
@@ -6213,22 +3691,6 @@ function globalSearch(q){
   data.forEach(r=> matchLocal(r,'ag','Agências') && results.push(toGSR(r,'ag','Agências')));
   locRodoviarias.getData().forEach(r=> matchLocal(r,'rv','Rodoviárias') && results.push(toGSR(r,'rv','Rodoviárias')));
   locGaragens.getData().forEach(r=> matchLocal(r,'gr','Garagens') && results.push(toGSR(r,'gr','Garagens')));
-  sistemas.forEach(s=>{
-    if([s.nome,s.tipo,s.urlIp,s.usuario].join(' ').toLowerCase().includes(q)){
-      results.push({ grupo:'Sistemas de TI', label:s.nome, sub:s.tipo||'', action:()=>{ switchTab('sys'); setTimeout(()=>openSistemaModal(s.id),80); } });
-    }
-  });
-  notes.filter(n=>!n.arquivada).forEach(n=>{
-    if((n.texto||'').toLowerCase().includes(q)){
-      results.push({ grupo:'Notas', label:(n.texto||'').slice(0,60)||'(nota vazia)', sub:n.coluna, action:()=>{ switchTab('notas'); setTimeout(()=>highlightNote(n.id),150); } });
-    }
-  });
-  ordensServico.forEach(o=>{
-    const alvo = [o.protocolo, o.empresaUnidade, o.cidade, o.executorNome, o.executorEmpresa, o.tipoServico].join(' ').toLowerCase();
-    if(alvo.includes(q)){
-      results.push({ grupo:'Ordens de Serviço', label:`${o.protocolo} · ${o.empresaUnidade||'-'}`, sub:o.status, action:()=>{ switchTab('os'); setTimeout(()=>openOSModal(o.id),150); } });
-    }
-  });
 
   function matchLocal(r,tipo,grupo){
     const respNomes = (r.responsaveis||[]).map(p=>p.nome).join(' ');
@@ -6243,11 +3705,6 @@ function globalSearch(q){
     },80); } };
   }
   return results.slice(0,30);
-}
-
-function highlightNote(id){
-  const card = document.querySelector(`.note-card[data-id="${id}"]`);
-  if(card){ card.scrollIntoView({behavior:'smooth', block:'center'}); card.style.outline = '2px solid var(--accent)'; setTimeout(()=> card.style.outline='', 2000); }
 }
 
 const gsInput = document.getElementById('globalSearch');
@@ -6280,22 +3737,6 @@ document.addEventListener('click', (e)=>{
   if(!e.target.closest('.global-search-wrap')) gsResults.classList.remove('open');
 });
 
-function renderBackupBanner(){
-  const box = document.getElementById('backupBanner');
-  if(!box) return;
-  const last = parseInt(localStorage.getItem(LASTBACKUP_KEY) || '0', 10);
-  const dias = last ? Math.floor((Date.now()-last)/86400000) : null;
-  if(dias === null){
-    box.innerHTML = `<div class="backup-warn">⚠ Você ainda não exportou um backup completo. <button class="ghost small" id="bkNow1">Exportar agora</button></div>`;
-  }else if(dias >= CONFIG.backupLembreteDias){
-    box.innerHTML = `<div class="backup-warn">⚠ Faz ${dias} dias que você não exporta um backup completo. <button class="ghost small" id="bkNow1">Exportar agora</button></div>`;
-  }else{
-    box.innerHTML = '';
-  }
-  const btn = document.getElementById('bkNow1');
-  if(btn) btn.onclick = ()=> document.getElementById('btnExportTudo').click();
-}
-
 
 // Outra parte da tela alterou o cadastro de locais no navegador (ex.: associação em Notas recebidas):
 // recarrega a cópia em memória para que abrir e salvar um local não desfaça a alteração.
@@ -6322,7 +3763,6 @@ function switchTab(view){
   document.getElementById('viewAgencias').style.display = view==='agencias' ? '' : 'none';
   document.getElementById('view_rv').style.display = view==='rv' ? '' : 'none';
   document.getElementById('view_gr').style.display = view==='gr' ? '' : 'none';
-  document.getElementById('view_sys').style.display = view==='sys' ? '' : 'none';
   document.getElementById('view_geral').style.display = view==='geral' ? '' : 'none';
   document.getElementById('view_sig').style.display = view==='sig' ? '' : 'none';
   document.getElementById('view_sie').style.display = view==='sie' ? '' : 'none';
@@ -6331,27 +3771,15 @@ function switchTab(view){
   document.getElementById('view_config').style.display = view==='config' ? '' : 'none';
   document.getElementById('view_faturas').style.display = view==='faturas' ? '' : 'none';
   document.getElementById('view_notas-recebidas').style.display = view==='notas-recebidas' ? '' : 'none';
-  document.getElementById('viewNotas').style.display = view==='notas' ? '' : 'none';
-  document.getElementById('viewOS').style.display = view==='os' ? '' : 'none';
-  document.getElementById('viewAgendaServicos').style.display = view==='agenda-servicos' ? '' : 'none';
-  document.getElementById('viewAgendaPessoal').style.display = view==='agenda-pessoal' ? '' : 'none';
   document.getElementById('toolbarAgencias').style.display = view==='agencias' ? '' : 'none';
   document.getElementById('toolbar_rv').style.display = view==='rv' ? '' : 'none';
   document.getElementById('toolbar_gr').style.display = view==='gr' ? '' : 'none';
-  document.getElementById('toolbar_sys').style.display = view==='sys' ? '' : 'none';
   document.getElementById('toolbar_geral').style.display = view==='geral' ? '' : 'none';
   document.getElementById('toolbar_config').style.display = view==='config' ? '' : 'none';
-  document.getElementById('toolbarNotas').style.display = view==='notas' ? '' : 'none';
-  document.getElementById('toolbarOS').style.display = view==='os' ? '' : 'none';
-  document.getElementById('toolbarAgendaServicos').style.display = view==='agenda-servicos' ? '' : 'none';
-  document.getElementById('toolbarAgendaPessoal').style.display = view==='agenda-pessoal' ? '' : 'none';
-  if(view==='notas'){ renderNotes(); renderDashboardHoje(); renderBackupBanner(); }
-  if(view==='os') renderOS();
   // Recarrega do cadastro salvo: outras abas (Notas recebidas, Faturas) podem ter atualizado o local.
   if(view==='agencias'){ load(); render(); }
   if(view==='rv'){ locRodoviarias.load(); locRodoviarias.refresh(); }
   if(view==='gr'){ locGaragens.load(); locGaragens.refresh(); }
-  if(view==='sys') refreshSistemasTab();
   if(view==='geral') renderVisaoGeral();
   if(view==='sig') window.SIGP_SIG.render();
   if(view==='sie') window.SIGP_SIE.render();
@@ -6360,22 +3788,12 @@ function switchTab(view){
   if(view==='config') renderConfigTab();
   if(view==='faturas') window.SIGP_FATURAS.renderTab();
   if(view==='notas-recebidas') window.SIGP_NOTAS_RECEBIDAS.renderTab();
-  if(view==='agenda-servicos') agendaServicos.refresh();
-  if(view==='agenda-pessoal') agendaPessoal.refresh();
 }
 document.querySelectorAll('.tab').forEach(t=> t.onclick = ()=> switchTab(t.dataset.view));
-document.getElementById('btnAccount2').onclick = ()=> document.getElementById('btnAccount').click();
-document.getElementById('btnLogout2').onclick = ()=> document.getElementById('btnLogout').click();
-document.getElementById('btnAccount3').onclick = ()=> document.getElementById('btnAccount').click();
-document.getElementById('btnLogout3').onclick = ()=> document.getElementById('btnLogout').click();
-document.getElementById('btnAccount4').onclick = ()=> document.getElementById('btnAccount').click();
-document.getElementById('btnLogout4').onclick = ()=> document.getElementById('btnLogout').click();
 document.getElementById('btnAccount_geral').onclick = ()=> document.getElementById('btnAccount').click();
 document.getElementById('btnLogout_geral').onclick = ()=> document.getElementById('btnLogout').click();
 document.getElementById('btnAccount_config').onclick = ()=> document.getElementById('btnAccount').click();
 document.getElementById('btnLogout_config').onclick = ()=> document.getElementById('btnLogout').click();
-document.getElementById('btnAccountOS').onclick = ()=> document.getElementById('btnAccount').click();
-document.getElementById('btnLogoutOS').onclick = ()=> document.getElementById('btnLogout').click();
 
 async function showApp(){
   try{
@@ -6399,19 +3817,9 @@ async function showApp(){
   loadConfig();
   loadLog();
   load();
-  loadNotes();
-  loadOS();
   iniciarRetryAutomaticoWebhook();
-  if(OS_LOGO_B64){
-    document.getElementById('osBrandLogo').src = OS_LOGO_B64;
-    document.getElementById('osModalLogo').src = OS_LOGO_B64;
-  }
   locRodoviarias.load();
   locGaragens.load();
-  loadSistemas();
-  loadRedeRefs();
-  agendaServicos.load();
-  agendaPessoal.load();
   render();
   switchTab('geral');
   setTimeout(checkFaturaAlertas, 400);
@@ -6437,35 +3845,8 @@ function checkFaturaAlertas(force){
   if(!force && silenciadoEm === todayISO()) return; // usuário pediu pra não mostrar hoje
 
   const alertas = computeInvoiceAlerts();
-  const compromissos = [
-    ...agendaServicos.getPendingToday().map(e=>({...e, origem:'sv', origemLabel:'Serviço'})),
-    ...agendaPessoal.getPendingToday().map(e=>({...e, origem:'ps', origemLabel:'Pessoal'}))
-  ].sort((a,b)=> (a.hora||'99:99').localeCompare(b.hora||'99:99'));
 
-  if(!alertas.length && !compromissos.length) return;
-
-  const compWrap = document.getElementById('resumoCompromissosWrap');
-  const compList = document.getElementById('resumoCompromissosList');
-  if(compromissos.length){
-    compWrap.style.display = '';
-    compList.innerHTML = compromissos.map(e=>{
-      const tipoLabel = (e.origem==='sv' ? EVENT_TYPES : PERSONAL_EVENT_TYPES)[e.tipo]?.label || '';
-      return `<div class="evt-card" style="cursor:pointer" data-origem="${e.origem}" data-id="${e.id}">
-        <div class="evt-title">${esc(e.titulo||'(sem título)')}</div>
-        <div class="evt-meta">${esc(e.hora||'')} · ${esc(tipoLabel)} · ${esc(e.origemLabel)}</div>
-      </div>`;
-    }).join('');
-    compList.querySelectorAll('[data-id]').forEach(card=>{
-      card.onclick = ()=>{
-        const origem = card.dataset.origem, id = card.dataset.id;
-        document.getElementById('overlayFaturaAlerta').classList.remove('open');
-        switchTab(origem==='sv' ? 'agenda-servicos' : 'agenda-pessoal');
-        setTimeout(()=>{ (origem==='sv' ? agendaServicos : agendaPessoal).openModal(id); }, 80);
-      };
-    });
-  }else{
-    compWrap.style.display = 'none';
-  }
+  if(!alertas.length) return;
 
   const fatWrap = document.getElementById('resumoFaturasWrap');
   const list = document.getElementById('faturaAlertaList');
@@ -6496,7 +3877,7 @@ function checkFaturaAlertas(force){
   }
 
   document.getElementById('overlayFaturaAlerta').classList.add('open');
-  maybeSendNotification(alertas, compromissos);
+  maybeSendNotification(alertas);
 }
 
 document.getElementById('faturaAlertaFechar').onclick = ()=>{
@@ -6506,24 +3887,23 @@ document.getElementById('faturaAlertaFechar').onclick = ()=>{
   document.getElementById('overlayFaturaAlerta').classList.remove('open');
 };
 
-function maybeSendNotification(alertas, compromissos){
+function maybeSendNotification(alertas){
   if(!('Notification' in window)) return;
   const askAgain = ()=>{
     Notification.requestPermission().then(()=>{
       localStorage.setItem(NOTIF_PEDIDA_KEY, '1');
-      fireNotification(alertas, compromissos);
+      fireNotification(alertas);
     });
   };
   if(Notification.permission === 'granted'){
-    fireNotification(alertas, compromissos);
+    fireNotification(alertas);
   }else if(Notification.permission === 'default' && !localStorage.getItem(NOTIF_PEDIDA_KEY)){
     askAgain();
   }
 }
-function fireNotification(alertas, compromissos){
+function fireNotification(alertas){
   if(Notification.permission !== 'granted') return;
   const linhas = [];
-  (compromissos||[]).slice(0,3).forEach(e=> linhas.push(`📅 ${e.titulo||'(sem título)'}${e.hora ? ' às '+e.hora : ''}`));
   (alertas||[]).slice(0,3).forEach(r=> linhas.push(`⚠ ${r.nome} — ${r.dias<0 ? 'atrasada' : r.dias===0 ? 'vence hoje' : 'em '+r.dias+'d'}`));
   if(!linhas.length) return;
   try{

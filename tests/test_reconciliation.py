@@ -179,12 +179,12 @@ class BackendPersistenceTests(unittest.TestCase):
 
     def test_app_state_round_trips_json_and_rejects_unapproved_keys(self):
         value = [{"id": "note-1", "texto": "Persistir acentos: ação"}]
-        response = self.client.put("/api/app-state/sigp_notes_v1", json={"value": value})
+        response = self.client.put("/api/app-state/sigp_activity_log_v1", json={"value": value})
         self.assertEqual(response.status_code, 200)
 
-        loaded = self.client.get("/api/app-state?keys=sigp_notes_v1")
+        loaded = self.client.get("/api/app-state?keys=sigp_activity_log_v1")
         self.assertEqual(loaded.status_code, 200)
-        self.assertEqual(loaded.json["items"]["sigp_notes_v1"], value)
+        self.assertEqual(loaded.json["items"]["sigp_activity_log_v1"], value)
         self.assertEqual(
             self.client.put("/api/app-state/sigp_api_key", json={"value": "secret"}).status_code,
             400,

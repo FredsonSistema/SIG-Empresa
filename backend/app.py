@@ -62,14 +62,6 @@ MAX_FATURA_SIZE = 15 * 1024 * 1024
 app.config["MAX_CONTENT_LENGTH"] = MAX_FATURA_SIZE + 64 * 1024
 APP_STATE_KEYS = {
     "sigp_activity_log_v1",
-    "sigp_notes_v1",
-    "sigp_os_v1",
-    "sigp_os_contador_v1",
-    "sigp_os_empresa_v1",
-    "sigp_eventos_v1",
-    "sigp_eventos_pessoal_v1",
-    "ti_sistemas_v1",
-    "ti_rederef_v1",
     "sigp_backup_history_v1",
 }
 FATURAS_DIR = Path(__file__).resolve().parent / "data" / "faturas"
@@ -116,9 +108,6 @@ def require_api_key():
         return None
     regra = request.url_rule.rule
     funcionalidade = acesso.funcionalidade_da_rota(request.method, regra, (request.view_args or {}).get("state_key", ""))
-    if acesso.desligada(funcionalidade):
-        return jsonify({"ok": False, "error": f"Esta funcionalidade não faz parte desta instalação (SIGP_MODULOS={acesso.modulo()}).",
-                        "modulo": acesso.modulo()}), 404
     token = _token_sessao()
     if token:
         # Pessoa com login (usuário e senha). Sessão inválida ou expirada: 401 (a tela volta para o login).
@@ -316,8 +305,8 @@ def acesso_eu_route():
             {"perfil": acesso.ADMIN, "nome": "Administrador", "grupo": "Administrador", "permissoes": acesso.TODAS}
     if not quem:
         return jsonify({"ok": True, "perfil": "anonimo", "nome": "", "grupo": "", "permissoes": [], "abas": None})
-    return jsonify({"ok": True, **{k: quem[k] for k in ("perfil", "nome", "grupo")}, "permissoes": acesso.ativas(quem["permissoes"]),
-                    "usuario": quem.get("usuario", ""), "trocarSenha": bool(quem.get("trocarSenha")), "modulo": acesso.modulo(),
+    return jsonify({"ok": True, **{k: quem[k] for k in ("perfil", "nome", "grupo")}, "permissoes": quem["permissoes"],
+                    "usuario": quem.get("usuario", ""), "trocarSenha": bool(quem.get("trocarSenha")),
                     "abas": acesso.abas_da_instalacao() if quem["perfil"] == acesso.ADMIN else acesso.abas_permitidas(quem["permissoes"])})
 
 
